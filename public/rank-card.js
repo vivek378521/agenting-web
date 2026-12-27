@@ -8,7 +8,7 @@ const rankCard = (() => {
   const share = dialog.querySelector("[data-open-x]");
   const copy = dialog.querySelector("[data-copy-card]");
   const save = dialog.querySelector("[data-save-card]");
-  const colors = {codex:"#8794ff",claude:"#ffae75",opencode:"#54dcd2",hermes:"#da94ff",dsh:"#f08cbe"};
+  const colors = {codex:"#8794ff",claude:"#ffae75",opencode:"#54dcd2",hermes:"#da94ff",dsh:"#f08cbe",t3:"#bc83ef"};
 
   function draw(entry,total) {
     const ctx = canvas.getContext("2d");

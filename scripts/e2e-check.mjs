@@ -406,6 +406,10 @@ console.log("\n15. DeepSeek Harness breakdown is accepted");
 const dshRes = await callSubmit(signWithPython({ username: "dsh_user", tokens: 7, clis: { dsh: 7 }, ts: now, mac: "d5b000000006" }));
 check("status 200", dshRes.statusCode === 200, JSON.stringify(dshRes.body));
 
+console.log("\n16. T3 Code and native usage can share one submission");
+const t3Res = await callSubmit(signWithPython({ username: "t3_user", tokens: 10, clis: { codex: 7, t3: 3 }, ts: now, mac: "d5b000000007" }));
+check("status 200", t3Res.statusCode === 200, JSON.stringify(t3Res.body));
+
 rmSync(DB_PATH, { force: true });
 rmSync(DEVICE_HOME_ROOT, { recursive: true, force: true });
 console.log(failures === 0 ? "\nAll end-to-end checks passed." : `\n${failures} check(s) failed.`);

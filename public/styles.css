@@ -112,6 +112,7 @@ summary { font-weight:600; cursor:pointer; }
 [data-cli="opencode"] { --color:#2ac4ad; }
 [data-cli="hermes"] { --color:#c383ff; }
 [data-cli="dsh"] { --color:#43c1ff; }
+[data-cli="t3"] { --color:#bc83ef; }
 [data-track] span { background:var(--color); }
 [data-legend] { gap:8px; }
 [data-legend] button { color:#e4e9ff; border-color:#46537d; background:transparent; font-size:13px; padding:7px 10px; min-height:36px; }

@@ -1609,6 +1609,42 @@
       color: var(--muted);
       font-size: 0.94rem;
     }
+    .wrapped-stage.is-settled {
+      justify-content: flex-start;
+      padding: 52px clamp(12px, 3vw, 32px) 28px;
+    }
+    .wrapped-stage.is-settled > :is(.wrapped-counter, .wrapped-counter-caption, .wrapped-kicker, .wrapped-orbit) {
+      display: none;
+    }
+    .wrapped-stage.is-settled .wrapped-reveal { margin: 0; }
+    .wrapped-poster:not([hidden]) { display: block; width: 100%; border-radius: 16px; }
+    .wrapped-layouts { display:flex; gap:4px; position:absolute; top:-44px; left:0; }
+    .wrapped-layouts button {
+      font:600 14px system-ui; border:0; cursor:pointer; padding:7px 16px;
+      border-radius:18px; background:transparent; color:inherit;
+    }
+    .wrapped-layouts button[aria-pressed="true"] { color:white; background:#19172a; }
+    .wrapped-palettes { display:flex; gap:6px; justify-content:center; margin-top:14px; }
+    .wrapped-palettes button {
+      border:1px solid transparent; background:transparent; color:inherit;
+      padding:7px 10px; font:600 13px system-ui; cursor:pointer; border-radius:24px;
+    }
+    .wrapped-palettes button::before {
+      content:""; display:inline-block; width:13px; height:13px; margin-right:6px;
+      vertical-align:-2px; background:var(--swatch); border-radius:50%;
+    }
+    .wrapped-palettes button[aria-pressed="true"] { border-color:currentColor; }
+    .wrapped-actions { justify-content:center; }
+    .wrapped-days {
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      grid-auto-flow: column;
+      gap: 2px;
+      max-width: 156px;
+    }
+    .wrapped-days span { background: currentColor; aspect-ratio: 1; border-radius: 2px; }
+    .wrapped-details { margin-top: 20px; }
+    .wrapped-details summary { cursor: pointer; font-weight: 600; margin-bottom: 16px; }
     .wrapped-reveal {
       position: relative;
       z-index: 1;
@@ -1819,7 +1855,9 @@
         grid-template-columns: 1fr;
       }
       .wrapped-actions > * {
-        flex: 1 1 100%;
+        flex: 1 1 44%;
+        font-size: 13px;
+        padding-inline: 5px;
       }
     }
 
@@ -19031,12 +19069,18 @@ body:not([data-view="summary"]) .personal { display:none; }
       <div class="wrapped-counter" data-wrapped-counter>0</div>
       <p class="wrapped-counter-caption" data-wrapped-caption>Counting every request, cache read, and reply…</p>
       <div class="wrapped-reveal" data-wrapped-reveal hidden>
-        <p class="wrapped-headline" data-wrapped-headline></p>
-        <p class="wrapped-reason" data-wrapped-reason></p>
-        <div class="wrapped-stats" data-wrapped-stats></div>
-        <div class="wrapped-tools" data-wrapped-tools></div>
+        <canvas class="wrapped-poster" width="1200" height="720" role="img" hidden></canvas>
+        <div class="wrapped-layouts" role="group" aria-label="Poster design">
+          <button type="button" aria-pressed="true">Skyline</button>
+          <button type="button" aria-pressed="false">Clock</button>
+        </div>
+        <div class="wrapped-palettes" role="group" aria-label="Poster colors">
+          <button type="button" aria-pressed="true">Solar</button>
+          <button type="button" aria-pressed="false">Aurora</button>
+          <button type="button" aria-pressed="false">Ember</button>
+        </div>
         <div class="wrapped-actions">
-          <button class="wrapped-primary" type="button" data-wrapped-copy>Copy wrapped image</button>
+          <button class="wrapped-primary" type="button" data-wrapped-copy aria-label="Copy wrapped image">Copy image</button>
           <button class="wrapped-secondary" type="button" data-wrapped-share="x">Share on X</button>
           <button class="wrapped-secondary" type="button" data-wrapped-share="linkedin">Share on LinkedIn</button>
           <button class="wrapped-ghost" type="button" data-wrapped-download>Save image</button>
@@ -19049,6 +19093,13 @@ body:not([data-view="summary"]) .personal { display:none; }
           <a href="#" target="_blank" rel="noreferrer" data-wrapped-open="linkedin">Open LinkedIn</a>
         </div>
         <p class="wrapped-footnote">Built with <a href="https://pypi.org/project/codex-stats/" target="_blank" rel="noreferrer">codex-stats on PyPI</a>. Your dashboard, your data.</p>
+        <details class="wrapped-details">
+          <summary>More stats and private details</summary>
+        <p class="wrapped-headline" data-wrapped-headline></p>
+        <p class="wrapped-reason" data-wrapped-reason></p>
+        <div class="wrapped-stats" data-wrapped-stats></div>
+        <div class="wrapped-tools" data-wrapped-tools></div>
+        </details>
       </div>
     </div>
   </dialog>
@@ -19755,7 +19806,7 @@ window.savePreference = (key, value) => {
       });
     }
 
-    const wrappedData = {"personality":{"name":"The Regular","reason":"You coded with an agent for 8 days in a row."},"totalTokens":10280000,"sessions":234,"requests":1889,"estimatedCost":31.28,"topModel":"gpt-5.4","topProject":"trail-map","topProjectTokens":6560000,"longestStreakDays":8,"peakDay":"Thursday","peakHour":"12 PM","tools":[{"label":"Codex","tokens":5184000},{"label":"Claude Code","tokens":5096000}],"pypiUrl":"https://pypi.org/project/codex-stats/","generatedAt":"2026-04-23T18:00:00+00:00","demo":true};
+    const wrappedData = {"personality":{"name":"The Regular","reason":"You coded with an agent for 8 days in a row."},"hourlyTokens":[56000,56000,160000,160000,160000,288000,304000,248000,424000,376000,376000,728000,2792000,624000,528000,2560000,384000,0,0,0,0,0,0,56000],"records":{"families":[{"name":"OpenAI GPT","tokens":5184000},{"name":"Claude","tokens":5096000}],"t3Linked":0,"bestDay":"2026-04-19","bestDayTokens":296000,"activeDays":176,"recentDays":[0,40000,0,0,56000,0,40000,64000,0,0,48000,0,0,24000,0,0,40000,0,0,56000,48000,0,32000,0,0,48000,0,32000,24000,224000,0,40000,0,0,56000,0,0,32000,0,0,192000,40000,0,24000,0,0,40000,0,24000,56000,0,80000,32000,0,0,48000,0,0,24000,0,0,40000,32000,0,56000,0,0,32000,0,56000,48000,0,0,24000,0,0,40000,96000,176000,296000,48000,288000,192000,72000],"maxRequests":27,"requestsPerHour":0,"projects":3,"favoriteModel":"gpt-5.4","favoritePercent":50},"totalTokens":10280000,"sessions":234,"requests":1889,"estimatedCost":31.28,"topModel":"gpt-5.4","topProject":"trail-map","topProjectTokens":6560000,"longestStreakDays":8,"peakDay":"Thursday","peakHour":"12 PM","tools":[{"label":"Codex","tokens":5184000},{"label":"Claude Code","tokens":5096000}],"pypiUrl":"https://pypi.org/project/codex-stats/","generatedAt":"2026-04-23T18:00:00+00:00","demo":true};
     const wrappedDialog = document.querySelector("[data-wrapped-dialog]");
     if (wrappedData && wrappedDialog) {
       const wrappedIntro = wrappedDialog.querySelector("[data-wrapped-intro]");
@@ -19775,9 +19826,29 @@ window.savePreference = (key, value) => {
       const wrappedCompact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
       const wrappedHasData = Number(wrappedData.totalTokens) > 0;
       const wrappedFont = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-      const wrappedSerif = 'Georgia, "Iowan Old Style", "Palatino Linotype", serif';
+
+      const records = wrappedData.records || {};
+      const peakHour = wrappedData.hourlyTokens.indexOf(Math.max(...wrappedData.hourlyTokens));
+      const personalityName = wrappedData.personality?.name || "Code explorer";
+      const timeOfDay = ["Midnight", "Morning", "Afternoon", "Evening"][Math.floor(peakHour / 6)];
+      const posterTitle = wrappedData.sessions >= 3 && wrappedData.hourlyTokens[peakHour]
+        ? personalityName.replace(/^The /, "The " + timeOfDay + " ")
+        : personalityName;
+      const families = records.families || [];
+      function tokenShare(family) {
+        const percent = 100 * family.tokens / wrappedData.totalTokens;
+        if (percent < 0.5) return "<1%";
+        if (percent >= 99.5 && percent < 100) return ">99%";
+        return Math.round(percent) + "%";
+      }
       let wrappedAnimation = 0;
-      let wrappedShareBlob = null;
+      const palettes = [
+        ["#100e24", "#ceff63", "#b8a6ff", "#ff6190", "#ffb747"],
+        ["#031c22", "#fff39a", "#64efd4", "#3381fa", "#a6a0ff"],
+        ["#240f17", "#fff5bf", "#ff9952", "#fa3352", "#ffcb73"]
+      ];
+      let paletteIndex = 0;
+      let layoutIndex = 0;
       let wrappedSharePromise = null;
 
       function addWrappedStat(label, value, hint) {
@@ -19820,6 +19891,33 @@ window.savePreference = (key, value) => {
           "in a row"
         );
         addWrappedStat("Peak time", peak || "Still learning", "your busiest window");
+        if (records.bestDay) {
+          const grid = document.createElement("div");
+          grid.className = "wrapped-days";
+          grid.setAttribute("role", "img");
+          grid.setAttribute("aria-label", "Daily token use over the last 12 weeks");
+          const maxDay = Math.max(1, ...records.recentDays);
+          records.recentDays.forEach(tokens => {
+            const cell = document.createElement("span");
+            cell.style.opacity = String(.1 + .9 * Math.sqrt(tokens / maxDay));
+            cell.title = wrappedNumber.format(tokens) + " tokens";
+            grid.appendChild(cell);
+          });
+          addWrappedStat("Last 12 weeks", "", "Daily tokens");
+          wrappedStats.lastElementChild.querySelector("strong").appendChild(grid);
+          families.forEach(family => addWrappedStat("Model family", family.name, tokenShare(family) + " of tokens"));
+          if (records.t3Linked) addWrappedStat("T3 Code", wrappedNumber.format(records.t3Linked), "linked sessions, including imports");
+          addWrappedStat("Biggest day", wrappedCompact.format(records.bestDayTokens) + " tokens", records.bestDay);
+          addWrappedStat("Active days", wrappedNumber.format(records.activeDays), "days with session starts");
+          addWrappedStat("Projects", wrappedNumber.format(records.projects), "distinct workspaces");
+          if (records.maxRequests) addWrappedStat("Longest thread", wrappedNumber.format(records.maxRequests), "requests in one session");
+          if (records.requestsPerHour) {
+            addWrappedStat("Busiest 60 minutes", wrappedNumber.format(records.requestsPerHour), "timestamped requests");
+          }
+          if (records.favoriteModel) addWrappedStat("Model loyalty", records.favoritePercent + "%", "of sessions with a known model used " + records.favoriteModel);
+          const night = wrappedData.hourlyTokens.slice(0, 6).reduce((a, b) => a + b, 0);
+          addWrappedStat("Midnight to 6 AM", Math.round(100 * night / wrappedData.totalTokens) + "%", "of tokens by session start");
+        }
         const tools = Array.isArray(wrappedData.tools)
           ? wrappedData.tools.filter((tool) => tool && Number(tool.tokens) > 0)
           : [];
@@ -19844,10 +19942,10 @@ window.savePreference = (key, value) => {
         const parts = [
           wrappedData.demo ? "codex-stats demo · " + total + " fictional tokens." : "I've moved " + total + " tokens with AI coding agents.",
           wrappedNumber.format(Number(wrappedData.sessions) || 0) + " sessions · " +
-            wrappedNumber.format(Number(wrappedData.requests) || 0) + " requests · $" +
-            (Number(wrappedData.estimatedCost) || 0).toFixed(2) + " estimated spend."
+            wrappedNumber.format(Number(wrappedData.requests) || 0) + " requests."
         ];
-        if (wrappedData.personality) parts.push("Coding style · " + wrappedData.personality.name + ".");
+        if (families.length) parts.push("Token mix · " + families.slice(0, 3).map(f => f.name + " " + tokenShare(f)).join(", ") + ".");
+        if (wrappedData.personality) parts.push("Coding style · " + posterTitle + ".");
         parts.push("Track yours with codex-stats:");
         return parts.join(" ");
       }
@@ -19920,202 +20018,379 @@ window.savePreference = (key, value) => {
         return value;
       }
 
-      const wrappedQrRows = [
-        "11111110000111111011001111111",
-        "10000010100100111001101000001",
-        "10111010001100011000001011101",
-        "10111010000111011011001011101",
-        "10111010111000110001001011101",
-        "10000010010011010111001000001",
-        "11111110101010101010101111111",
-        "00000000011101011100000000000",
-        "10101010011000100111100010010",
-        "10100001101010001000111101001",
-        "01110011011101000100010110111",
-        "01011000000100010110111110010",
-        "01110111000110001101111001011",
-        "11100000011001001100111001001",
-        "00011011011010101110110011011",
-        "11000000000001111110001101010",
-        "00011011011110100100011101011",
-        "00101100011000101000101001101",
-        "10000110001011000100101110011",
-        "01010000111010000111011111010",
-        "10101110101010000100111110000",
-        "00000000101111001100100010111",
-        "11111110011000100001101011011",
-        "10000010011001111100100011000",
-        "10111010101110111100111110011",
-        "10111010010000100100100010111",
-        "10111010101000001001000111001",
-        "10000010010101010111100100010",
-        "11111110101110110100110011011",
-      ];
+      /* SVG paths from @lobehub/icons-static-svg 1.107.0, https://github.com/lobehub/lobe-icons
+MIT License
 
-      function renderWrappedCard() {
-        return new Promise((resolve) => {
-          const canvas = document.createElement("canvas");
-          canvas.width = 1200;
-          canvas.height = 630;
-          const context = canvas.getContext("2d");
-          if (!context) {
-            resolve(null);
-            return;
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const wrappedIcons = {
+  "OpenAI GPT": "M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z",
+  "Claude": "M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z",
+  "DeepSeek": "M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z",
+  "Gemini": "M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z",
+  "Gemma": "M12.34 5.953a8.233 8.233 0 01-.247-1.125V3.72a8.25 8.25 0 015.562 2.232H12.34zm-.69 0c.113-.373.199-.755.257-1.145V3.72a8.25 8.25 0 00-5.562 2.232h5.304zm-5.433.187h5.373a7.98 7.98 0 01-.267.696 8.41 8.41 0 01-1.76 2.65L6.216 6.14zm-.264-.187H2.977v.187h2.915a8.436 8.436 0 00-2.357 5.767H0v.186h3.535a8.436 8.436 0 002.357 5.767H2.977v.186h2.976v2.977h.187v-2.915a8.436 8.436 0 005.767 2.357V24h.186v-3.535a8.436 8.436 0 005.767-2.357v2.915h.186v-2.977h2.977v-.186h-2.915a8.436 8.436 0 002.357-5.767H24v-.186h-3.535a8.436 8.436 0 00-2.357-5.767h2.915v-.187h-2.977V2.977h-.186v2.915a8.436 8.436 0 00-5.767-2.357V0h-.186v3.535A8.436 8.436 0 006.14 5.892V2.977h-.187v2.976zm6.14 14.326a8.25 8.25 0 005.562-2.233H12.34c-.108.367-.19.743-.247 1.126v1.107zm-.186-1.087a8.015 8.015 0 00-.258-1.146H6.345a8.25 8.25 0 005.562 2.233v-1.087zm-8.186-7.285h1.107a8.23 8.23 0 001.125-.247V6.345a8.25 8.25 0 00-2.232 5.562zm1.087.186H3.72a8.25 8.25 0 002.232 5.562v-5.304a8.012 8.012 0 00-1.145-.258zm15.47-.186a8.25 8.25 0 00-2.232-5.562v5.315c.367.108.743.19 1.126.247h1.107zm-1.086.186c-.39.058-.772.144-1.146.258v5.304a8.25 8.25 0 002.233-5.562h-1.087zm-1.332 5.69V12.41a7.97 7.97 0 00-.696.267 8.409 8.409 0 00-2.65 1.76l3.346 3.346zm0-6.18v-5.45l-.012-.013h-5.451c.076.235.162.468.26.696a8.698 8.698 0 001.819 2.688 8.698 8.698 0 002.688 1.82c.228.097.46.183.696.259zM6.14 17.848V12.41c.235.078.468.167.696.267a8.403 8.403 0 012.688 1.799 8.404 8.404 0 011.799 2.688c.1.228.19.46.267.696H6.152l-.012-.012zm0-6.245V6.326l3.29 3.29a8.716 8.716 0 01-2.594 1.728 8.14 8.14 0 01-.696.259zm6.257 6.257h5.277l-3.29-3.29a8.716 8.716 0 00-1.728 2.594 8.135 8.135 0 00-.259.696zm-2.347-7.81a9.435 9.435 0 01-2.88 1.96 9.14 9.14 0 012.88 1.94 9.14 9.14 0 011.94 2.88 9.435 9.435 0 011.96-2.88 9.14 9.14 0 012.88-1.94 9.435 9.435 0 01-2.88-1.96 9.434 9.434 0 01-1.96-2.88 9.14 9.14 0 01-1.94 2.88z",
+  "Llama": "M6.897 4c1.915 0 3.516.932 5.43 3.376l.282-.373c.19-.246.383-.484.58-.71l.313-.35C14.588 4.788 15.792 4 17.225 4c1.273 0 2.469.557 3.491 1.516l.218.213c1.73 1.765 2.917 4.71 3.053 8.026l.011.392.002.25c0 1.501-.28 2.759-.818 3.7l-.14.23-.108.153c-.301.42-.664.758-1.086 1.009l-.265.142-.087.04a3.493 3.493 0 01-.302.118 4.117 4.117 0 01-1.33.208c-.524 0-.996-.067-1.438-.215-.614-.204-1.163-.56-1.726-1.116l-.227-.235c-.753-.812-1.534-1.976-2.493-3.586l-1.43-2.41-.544-.895-1.766 3.13-.343.592C7.597 19.156 6.227 20 4.356 20c-1.21 0-2.205-.42-2.936-1.182l-.168-.184c-.484-.573-.837-1.311-1.043-2.189l-.067-.32a8.69 8.69 0 01-.136-1.288L0 14.468c.002-.745.06-1.49.174-2.23l.1-.573c.298-1.53.828-2.958 1.536-4.157l.209-.34c1.177-1.83 2.789-3.053 4.615-3.16L6.897 4zm-.033 2.615l-.201.01c-.83.083-1.606.673-2.252 1.577l-.138.199-.01.018c-.67 1.017-1.185 2.378-1.456 3.845l-.004.022a12.591 12.591 0 00-.207 2.254l.002.188c.004.18.017.36.04.54l.043.291c.092.503.257.908.486 1.208l.117.137c.303.323.698.492 1.17.492 1.1 0 1.796-.676 3.696-3.641l2.175-3.4.454-.701-.139-.198C9.11 7.3 8.084 6.616 6.864 6.616zm10.196-.552l-.176.007c-.635.048-1.223.359-1.82.933l-.196.198c-.439.462-.887 1.064-1.367 1.807l.266.398c.18.274.362.56.55.858l.293.475 1.396 2.335.695 1.114c.583.926 1.03 1.6 1.408 2.082l.213.262c.282.326.529.54.777.673l.102.05c.227.1.457.138.718.138.176.002.35-.023.518-.073.338-.104.61-.32.813-.637l.095-.163.077-.162c.194-.459.29-1.06.29-1.785l-.006-.449c-.08-2.871-.938-5.372-2.2-6.798l-.176-.189c-.67-.683-1.444-1.074-2.27-1.074z",
+  "Mistral": "M3.428 3.4h3.429v3.428h3.429v3.429h-.002 3.431V6.828h3.427V3.4h3.43v13.714H24v3.429H13.714v-3.428h-3.428v-3.429h-3.43v3.428h3.43v3.429H0v-3.429h3.428V3.4zm10.286 13.715h3.428v-3.429h-3.427v3.429z",
+  "Qwen": "M19.713 2.825h-5.907c0-.251-.066-.503-.196-.728L12.819.728A1.46 1.46 0 0 0 11.559 0h-1.58c-.52 0-1 .275-1.26.728l-2.42 4.19a1.45 1.45 0 0 0 0 1.453l.791 1.37c.26.448.74.727 1.26.727h11.36c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451l-.79-1.37a1.46 1.46 0 0 0-1.26-.728zM.195 9.905l2.951 5.115a1.46 1.46 0 0 0-.531.531l-.791 1.37a1.45 1.45 0 0 0 0 1.452l.79 1.37c.26.448.74.727 1.26.727h4.84c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451L5.086 7.083a1.46 1.46 0 0 0-1.26-.728h-1.58c-.52 0-1 .276-1.26.728l-.79 1.37a1.45 1.45 0 0 0 0 1.452m15.888 13.367 2.951-5.115c.217.125.469.196.728.196h1.582c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451l-2.42-4.191a1.46 1.46 0 0 0-1.259-.728h-1.582c-.52 0-1 .276-1.259.728l-5.678 9.838a1.45 1.45 0 0 0 0 1.452l.79 1.37c.26.448.74.727 1.26.727h1.582c.52 0 1-.275 1.26-.728z",
+  "Grok": "M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"
+};
+wrappedIcons["OpenAI Codex"] = wrappedIcons["OpenAI o-series"] = wrappedIcons["OpenAI GPT"];
+wrappedIcons.Mixtral = wrappedIcons.Mistral;
+function renderWrappedCard() {
+  return new Promise((resolve) => {
+    const canvas = wrappedDialog.querySelector(".wrapped-poster");
+    const context = canvas.getContext("2d");
+    if (!context) return resolve(null);
+    const [ink, accent, cool, mid, warm] = palettes[paletteIndex];
+    const paper = "#fff9ef";
+    const mono = 'Menlo, Consolas, monospace';
+    function box(x, y, w, h, color, radius = 0) {
+      context.fillStyle = color;
+      wrappedRoundRect(context, x, y, w, h, radius);
+      context.fill();
+    }
+    function label(value, x, y, width, size, color = paper, weight = 700, family = wrappedFont) {
+      context.fillStyle = color;
+      context.fillText(fitWrappedText(context, value, width, size, weight, family), x, y);
+    }
+    // Each row of a glyph is a five-bit mask, top to bottom.
+    function pixelTitle(x, y, width, color) {
+      const letters = {
+        A:[14,17,17,31,17,17,17], B:[30,17,17,30,17,17,30], C:[15,16,16,16,16,16,15],
+        D:[30,17,17,17,17,17,30], E:[31,16,16,30,16,16,31], F:[31,16,16,30,16,16,16],
+        G:[15,16,16,23,17,17,15], H:[17,17,17,31,17,17,17], I:[31,4,4,4,4,4,31],
+        J:[7,2,2,2,2,18,12], K:[17,18,20,24,20,18,17], L:[16,16,16,16,16,16,31],
+        M:[17,27,21,21,17,17,17], N:[17,25,21,19,17,17,17], O:[14,17,17,17,17,17,14],
+        P:[30,17,17,30,16,16,16], Q:[14,17,17,17,21,18,13], R:[30,17,17,30,20,18,17],
+        S:[15,16,16,14,1,1,30], T:[31,4,4,4,4,4,4], U:[17,17,17,17,17,17,14],
+        V:[17,17,17,17,17,10,4], W:[17,17,17,21,21,21,10], X:[17,17,10,4,10,17,17],
+        Y:[17,17,10,4,4,4,4], Z:[31,1,2,4,8,16,31]
+      };
+      const text = style.toUpperCase();
+      const scale = Math.min(5, width / (6 * text.length - 1));
+      const start = x - (6 * text.length - 1) * scale / 2;
+      context.fillStyle = color;
+      [...text].forEach((letter, i) => letters[letter]?.forEach((bits, row) => {
+        for (let col = 0; col < 5; col++) {
+          if (bits & (16 >> col)) {
+            const left = start + (6 * i + col) * scale;
+            context.fillRect(Math.round(left), y + row * 5, Math.round(left + scale) - Math.round(left), 5);
           }
-          const background = context.createLinearGradient(0, 0, 1200, 630);
-          background.addColorStop(0, "#f9faff");
-          background.addColorStop(0.54, "#eef1ff");
-          background.addColorStop(1, "#dbdfff");
-          context.fillStyle = background;
-          context.fillRect(0, 0, 1200, 630);
-          function orb(x, y, radius, color) {
-            const glow = context.createRadialGradient(x, y, 0, x, y, radius);
-            glow.addColorStop(0, color);
-            glow.addColorStop(1, "rgba(246, 239, 227, 0)");
-            context.fillStyle = glow;
-            context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-          }
-          orb(140, 70, 360, "rgba(80, 93, 240, 0.16)");
-          orb(1080, 40, 320, "rgba(18, 198, 176, 0.14)");
-          orb(840, 700, 380, "rgba(80, 93, 240, 0.1)");
+        }
+      }));
+    }
 
-          context.fillStyle = "#3944c9";
-          context.font = "800 23px " + wrappedFont;
-          context.fillText(wrappedData.demo ? "CODEX STATS WRAPPED · DEMO" : "CODEX STATS WRAPPED", 72, 88);
-          const generated = wrappedData.generatedAt ? new Date(wrappedData.generatedAt) : null;
-          const snapshot = generated && !Number.isNaN(generated.getTime())
-            ? "All-time snapshot · " + generated.toLocaleDateString("en-US", {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-            })
-            : "All-time snapshot";
-          context.textAlign = "right";
-          context.fillStyle = "rgba(57, 69, 102, 0.8)";
-          context.font = "700 18px " + wrappedFont;
-          context.fillText(snapshot.toUpperCase(), 1128, 88);
-          context.textAlign = "left";
+    function header() {
+      label(">_ codex-stats", 46, 63, 300, 31, accent, 800, mono);
+      box(334, 29, 259, 45, cool + "25", 8);
+      label("WRAPPED / " + wrappedData.generatedAt.slice(0, 4), 350, 60, 232, 25, paper, 700, mono);
+    }
 
-          const total = Number(wrappedData.totalTokens) || 0;
-          const totalText = fitWrappedText(context, wrappedCompact.format(total), 590, 148, "800", wrappedFont);
-          const totalFill = context.createLinearGradient(72, 120, 980, 250);
-          totalFill.addColorStop(0, "#3944c9");
-          totalFill.addColorStop(0.52, "#505df0");
-          totalFill.addColorStop(1, "#3944c9");
-          context.fillStyle = totalFill;
-          context.font = "800 148px " + wrappedFont;
-          context.fillText(totalText, 68, 238, 590);
-          context.textAlign = "right";
-          context.fillStyle = "#505df0";
-          context.font = "700 20px " + wrappedFont;
-          context.fillText("CODING STYLE", 1128, 170);
-          context.fillStyle = "#10152e";
-          context.font = "800 48px " + wrappedFont;
-          context.fillText(wrappedData.personality.name, 1128, 234, 464);
-          context.textAlign = "left";
-          context.fillStyle = "rgba(57, 69, 102, 0.82)";
-          context.font = "600 27px " + wrappedFont;
-          context.fillText(wrappedNumber.format(total) + " all-time tokens", 72, 286);
+    function mark(name, x, y, size, color) {
+      const icon = wrappedIcons[name];
+      if (!icon) return;
+      context.save();
+      context.translate(x, y);
+      context.scale(size / 24, size / 24);
+      context.fillStyle = color;
+      context.fill(new Path2D(icon), "evenodd");
+      context.restore();
+    }
 
-          const sessions = Number(wrappedData.sessions) || 0;
-          const requests = Number(wrappedData.requests) || 0;
-          const cost = Number(wrappedData.estimatedCost) || 0;
-          const stats = [
-            ["SESSIONS", wrappedNumber.format(sessions)],
-            ["REQUESTS", wrappedNumber.format(requests)],
-            ["EST. SPEND", "$" + cost.toFixed(2)],
-            ["TOP MODEL", wrappedData.topModel || "Not recorded"],
-          ];
-          const gap = 18;
-          const cardWidth = (1056 - gap * 3) / 4;
-          stats.forEach(([label, value], index) => {
-            const x = 72 + index * (cardWidth + gap);
-            const y = 330;
-            wrappedRoundRect(context, x, y, cardWidth, 118, 20);
-            context.fillStyle = "rgba(255, 255, 255, 0.82)";
-            context.fill();
-            context.strokeStyle = "rgba(72, 53, 36, 0.12)";
-            context.lineWidth = 1.5;
-            context.stroke();
-            context.fillStyle = "rgba(57, 69, 102, 0.84)";
-            context.font = "800 16px " + wrappedFont;
-            context.fillText(label, x + 18, y + 34);
-            context.fillStyle = "#10152e";
-            const fitted = fitWrappedText(context, value, cardWidth - 36, 32, "800", wrappedFont);
-            context.font = "800 32px " + wrappedFont;
-            context.fillText(fitted, x + 18, y + 82);
-          });
-
-          const qrCell = 4;
-          const qrPad = 12;
-          const qrSize = wrappedQrRows.length * qrCell;
-          const qrBox = qrSize + qrPad * 2;
-          const qrX = 1128 - qrBox;
-          const qrY = 462;
-          wrappedRoundRect(context, qrX, qrY, qrBox, qrBox, 16);
-          context.fillStyle = "#fffaf2";
-          context.fill();
-          context.strokeStyle = "rgba(72, 53, 36, 0.12)";
-          context.lineWidth = 1.5;
-          context.stroke();
-          context.fillStyle = "#1f1a17";
-          wrappedQrRows.forEach((row, rowIndex) => {
-            for (let column = 0; column < row.length; column += 1) {
-              if (row[column] === "1") {
-                context.fillRect(
-                  qrX + qrPad + column * qrCell,
-                  qrY + qrPad + rowIndex * qrCell,
-                  qrCell,
-                  qrCell
-                );
-              }
-            }
-          });
-
-          const streak = Number(wrappedData.longestStreakDays) || 0;
-          const peak = [wrappedData.peakDay, wrappedData.peakHour].filter(Boolean).join(" · ");
-          const highlightParts = [];
-          if (streak > 0) highlightParts.push(wrappedNumber.format(streak) + "-day streak");
-          if (peak) highlightParts.push("Peak " + peak);
-          const tools = Array.isArray(wrappedData.tools)
-            ? wrappedData.tools.filter((tool) => tool && Number(tool.tokens) > 0)
-            : [];
-          const totalToolTokens = tools.reduce((sum, tool) => sum + (Number(tool.tokens) || 0), 0);
-          const toolText = tools.map((tool) => {
-            const share = totalToolTokens ? Math.round(((Number(tool.tokens) || 0) / totalToolTokens) * 100) : 0;
-            return (tool.label || "Tool") + " " + share + "%";
-          }).join(" · ");
-          context.fillStyle = "rgba(31, 26, 23, 0.82)";
-          context.font = "600 23px " + wrappedFont;
-          const highlights = fitWrappedText(context, highlightParts.join(" · "), 860, 23, "600", wrappedFont);
-          context.fillText(highlights, 72, 504);
-          if (toolText) {
-            context.fillStyle = "rgba(108, 98, 88, 0.9)";
-            context.font = "600 21px " + wrappedFont;
-            context.fillText(fitWrappedText(context, "Tool mix · " + toolText, 860, 21, "600", wrappedFont), 72, 540);
-          }
-          context.fillStyle = "#505df0";
-          context.font = "800 21px " + wrappedFont;
-          context.fillText("codex-stats on PyPI", 72, 592);
-          context.fillStyle = "rgba(108, 98, 88, 0.82)";
-          context.font = "600 20px " + wrappedFont;
-          context.fillText("pypi.org/project/codex-stats", 304, 592);
-          canvas.toBlob((blob) => resolve(blob), "image/png");
-        });
+    const total = wrappedCompact.format(wrappedData.totalTokens);
+    const style = posterTitle;
+    const hours = wrappedData.hourlyTokens;
+    const high = Math.max(...hours);
+    const peak = hours.indexOf(high);
+    const peakLabel = (peak % 12 || 12) + (peak < 12 ? " AM" : " PM");
+    const streak = wrappedData.longestStreakDays;
+    const stats = [
+      ["MODEL MIX", families.slice(0, 3).map(f => f.name + " " + tokenShare(f)).join(", ") || "—"],
+      ["REQUESTS", wrappedNumber.format(wrappedData.requests)],
+      ["BEST STREAK", streak ? streak + (streak === 1 ? " day" : " days") : "—"]
+    ];
+    box(0, 0, 1200, canvas.height, ink);
+    const periods = ["midnight to 6 AM", "6 AM to noon", "noon to 6 PM", "6 PM to midnight"];
+    const byPeriod = periods.map((_, i) =>
+      hours.slice(i * 6, i * 6 + 6).reduce((sum, count) => sum + count, 0)
+    );
+    const measured = byPeriod.reduce((sum, count) => sum + count, 0);
+    const busiest = byPeriod.indexOf(Math.max(...byPeriod));
+    const insight = measured
+      ? Math.round(100 * byPeriod[busiest] / measured) + "% of tokens from " + periods[busiest]
+      : wrappedNumber.format(wrappedData.totalTokens) + " tokens";
+    function drawSkyline() {
+      const sky = context.createLinearGradient(0, 0, 0, 490);
+      sky.addColorStop(0, ink);
+      sky.addColorStop(.45, ink);
+      sky.addColorStop(.86, mid);
+      sky.addColorStop(1, warm);
+      box(0, 0, 1200, 490, sky);
+      // Repeatable pixel details so the preview and each export agree.
+      const noise = n => Math.abs(Math.sin(n * 78.233) * 43758.5453) % 1;
+      for (let i = 1; i <= 110; i++) {
+        const x = 615 + Math.floor(noise(i) * 585);
+        const y = Math.floor(noise(i + 180) * 301);
+        if (y >= 210 && y <= 270) continue;
+        box(x, y, 3, 3, paper + "88");
+        if (i % 9 === 0) {
+          box(x - 6, y, 15, 3, cool);
+          box(x, y - 6, 3, 15, cool);
+        }
       }
+      for (const [x, y] of [[662, 147], [1054, 93]]) {
+        for (let n = 0; n < 14; n++) {
+          context.globalAlpha = 1 - n / 14;
+          box(x + n * 6, y - n * 3, 6, 3, cool);
+        }
+        context.globalAlpha = 1;
+        box(x - 5, y, 12, 4, paper);
+        box(x - 1, y - 4, 4, 12, paper);
+      }
+      // The terminal character carries the coding personality.
+      const sprite = [
+        "          aa          ",
+        "          aa          ",
+        "          cc          ",
+        "    wwwwwwwwwwwwww    ",
+        "   wwwwwwwwwwwwwwwc   ",
+        "  wwwccccccccccccccc  ",
+        "  wwciiiiiiiiiiiiiic  ",
+        "  wciiiiiiiiiiiiiiic  ",
+        " mmciiiaiiiiiiiiiiicm ",
+        " mmciiiiaiiiiiiiiiicm ",
+        " mmciiiiiaiiiiiiiiicm ",
+        " mmciiiiaiiiiiiiiiicm ",
+        " mmciiiaiiiaaaaaiiicm ",
+        "  wciiiiiiiiiiiiiiic  ",
+        "  wcciiiiiiiiiiiiicc  ",
+        "   cccccccccccccccc   ",
+        "    mmmmmmmmmmmmmm    ",
+        "      cc      cc      ",
+        "     ccc      ccc     "
+      ];
+      // The Regular keeps the classic terminal prompt.
+      const faces = {
+        "The Explorer": ["  a     a  ", " a a   a a ", "a   a a   a", "           ", "   a   a   ", "    aaa    "],
+        "The Deep Diver": [" aaa   aaa ", "a   a a   a", "a a aaa a a", "a   a a   a", " aaa   aaa ", "     a     "],
+        "The Conductor": ["    a      ", "    a   a  ", "a   a a a  ", "a a a a a a", "a a a a a a", "a a a a a a"],
+        "The Archivist": [" aaa   aaa ", " a       a ", " a   a   a ", " a   a   a ", " a       a ", " aaa   aaa "],
+        "The Trail Scout": [" a       a ", " a       a ", " a       a ", "           ", "   a   a   ", "    aaa    "]
+      };
+      faces[personalityName]?.forEach((line, i) => {
+        sprite[i + 8] = " mmcii" + line.replaceAll(" ", "i") + "iicm ";
+      });
+      // Hat, visor, headphones, lamp, or scarf for the terminal sprite.
+      const accessories = {
+        "The Regular": [5, 0, ["   mmmmmmm", "  mwwmmmmmm", " mmmmmmmmmmm", "aaaaaaaammmm"]],
+        "The Explorer": [2, 0, ["     wwwwwww", "    wwwwwwwww", "    mmmmmmmmm", "wwwwwwwwwwwwwwwww"]],
+        "The Conductor": [0, 2, ["    aaaaaaaaaaaaa", "   aa           aa", "  aa             aa", " aa               aa", " aa               aa", "aaa               aaa", "ama               ama", "ama               ama", "ama               ama", "aaa               aaa"]],
+        "The Deep Diver": [7, 1, ["  www  ", " waiaw ", " waiaw ", "  www  "]],
+        "The Archivist": [4, 15, ["mmmmmmmmmmmmm", "ccmmmmmmmmmmm", "         mm", "         mw"]],
+        "The Trail Scout": [7, 0, ["   aa", "  aaaa", " aa  aa", "aaaaaaaa"]]
+      };
+      const pixels = {a:accent, c:cool, w:paper, i:ink, m:mid};
+      sprite.forEach((row, y) => [...row].forEach((key, x) => {
+        if (pixels[key]) box(808 + x * 10, 24 + y * 10, 10, 10, pixels[key]);
+      }));
+      const [dx, dy, accessory] = accessories[personalityName] || [0, 0, []];
+      accessory.forEach((line, row) => [...line].forEach((key, col) => {
+        if (pixels[key]) box(808 + (dx + col) * 10, 24 + (dy + row) * 10, 10, 10, pixels[key]);
+      }));
+      pixelTitle(909, 223, 542, paper);
+      header();
+      context.font = "900 166px " + wrappedFont;
+      const size = Math.min(166, 165 * 570 / context.measureText(total).width);
+      label(total, 34, 213, 580, size, paper, 900);
+      label(wrappedData.demo ? "FICTIONAL TOKENS / ALL TIME" : "TOKENS / ALL TIME", 48, 258, 565, 28, accent, 700, mono);
+
+      // Each tower represents one hour, from midnight through 11 PM.
+      for (let i = 0; i < 70; i++) {
+        const height = Math.round(88 * noise(i + 1));
+        box(i * 18, 490 - height, 19, height, ink + "44");
+      }
+      hours.forEach((tokens, i) => {
+        const x = 50 + i * 46;
+        const height = tokens ? Math.max(6, Math.round(145 * tokens / high)) : 0;
+        const y = 490 - height;
+        const color = !tokens ? cool : i === peak ? accent : i < 6 || i >= 18 ? cool : warm;
+        if (height > 38 && height < 116 && i % 3 === 1) {
+          box(x + 6, y - 13, 21, 10, ink);
+          box(x + 13, y - 28, 3, 17, ink);
+          box(x + 12, y - 30, 5, 5, paper);
+        }
+        box(x, y, 42, height, ink);
+        box(x, y, 42, height, color + "38");
+        box(x + 32, y, 10, height, ink + "99");
+        box(x, y - 5, 42, 5, color);
+        context.save();
+        context.shadowBlur = 8;
+        context.shadowColor = color;
+        for (let row = 0; row * 11 + 10 < height; row++) {
+          for (let col = 0; col < 3; col++) {
+            const on = noise(i * 77 + row * 3 + col) > .32 || i === peak;
+            box(x + 4 + col * 9, y + 5 + row * 11, 6, 5, on ? color : ink);
+          }
+        }
+        context.restore();
+        for (let r = 0; r < Math.min(5, height / 20); r++) {
+          box(x + Math.round(noise(i + r) * 12), 491 + r * 3, 30 - 4 * r, 2, color + "55");
+        }
+        if (high && i === peak) {
+          const center = Math.max(146, Math.min(1054, x + 21));
+          box(x + 19, y - 23, 4, 18, accent);
+          box(center - 106, y - 65, 212, 44, accent, 8);
+          context.textAlign = "center";
+          label(peakLabel + " PEAK", center, y - 34, 200, 26, ink, 800, mono);
+          context.textAlign = "left";
+        }
+        if (i % 6 === 0) label(["12 AM", "6 AM", "12 PM", "6 PM"][i / 6], x, 534, 150, 24, paper, 600, mono);
+      });
+      label("TOKENS / HOUR", 961, 534, 211, 23, cool, 600, mono);
+    }
+
+    function drawClock() {
+      // A 24-hour clock. Each ray starts at the same radius, with length
+      // proportional to tokens. Midnight is at the top.
+      context.save();
+      context.translate(906, 265);
+      const glow = context.createRadialGradient(0, 0, 65, 0, 0, 314);
+      glow.addColorStop(0, mid + "57");
+      glow.addColorStop(1, mid + "00");
+      box(-314, -314, 628, 628, glow);
+      context.textAlign = "center";
+      const turn = Math.PI * 2;
+      const spectrum = context.createLinearGradient(0, -224, 0, 224);
+      spectrum.addColorStop(0, cool);
+      spectrum.addColorStop(.52, mid);
+      spectrum.addColorStop(1, warm);
+      for (let i = 0; i < 96; i++) {
+        context.save();
+        context.rotate(i * turn / 96);
+        box(-1, -226, 2, i % 4 ? 5 : 11, paper + (i % 4 ? "42" : "99"));
+        context.restore();
+      }
+      hours.forEach((tokens, i) => {
+        const angle = turn * i / 24 - Math.PI / 2;
+        const end = 106 + (high ? 100 * tokens / high : 0);
+        context.beginPath();
+        context.arc(0, 0, end, angle - .114, angle + .114);
+        context.arc(0, 0, 98, angle + .114, angle - .114, true);
+        context.closePath();
+        context.fillStyle = !tokens ? paper + "40" : i === peak ? accent : spectrum;
+        context.fill();
+        if (!(i % 6)) {
+          label(String(i).padStart(2, "0"), 247 * Math.cos(angle), 247 * Math.sin(angle) + 8, 60, 24, paper, 600, mono);
+        }
+      });
+      label(high ? peakLabel : "—", 0, 3, 162, 45, accent, 900);
+      label(high ? "PEAK HOUR" : "NO DATA", 0, 40, 160, 22, paper, 700, mono);
+      context.restore();
+
+      header();
+      pixelTitle(330, 119, 574, cool);
+      context.font = "900 178px " + wrappedFont;
+      const size = Math.min(178, 177 * 584 / context.measureText(total).width);
+      label(total, 36, 337, 584, size, paper, 900);
+      label(wrappedData.demo ? "FICTIONAL TOKENS / ALL TIME" : "TOKENS / ALL TIME", 50, 391, 570, 28, accent, 700, mono);
+      label(insight, 49, 483, 590, 31, paper, 600);
+    }
+
+    if (layoutIndex === 0 && high) drawSkyline();
+    else drawClock();
+    const footer = context.createLinearGradient(0, 548, 0, 720);
+    footer.addColorStop(0, cool + "14");
+    footer.addColorStop(1, cool + "04");
+    box(0, 548, 1200, 172, footer);
+    box(44, 547, 1112, 2, cool + "50");
+    stats.forEach(([title, value], i) => {
+      const x = [46, 610, 900][i];
+      const width = i === 0 ? 493 : 246;
+      if (i) box(x - 36, 583, 2, 102, cool + "60");
+      label(title, x, 599, width, 23, cool, 700, mono);
+      if (i === 0 && families.length) {
+        const [first, ...rest] = families.slice(0, 3);
+        const top = first.name + " " + tokenShare(first);
+        const offset = wrappedIcons[first.name] ? 58 : 0;
+        const baseline = rest.length ? 648 : 668;
+        mark(first.name, x, baseline - 37, 43, paper);
+        context.font = "800 44px " + wrappedFont;
+        const size = Math.min(44, 43 * (width - offset) / context.measureText(top).width);
+        label(top, x + offset, baseline, width - offset, size, paper, 800);
+        if (rest.length) {
+          context.font = "600 25px " + wrappedFont;
+          const rows = rest.map(f => f.name + " " + tokenShare(f));
+          const length = rows.reduce((sum, text) => sum + context.measureText(text).width, 0);
+          const fontSize = Math.min(25, 24 * (width - 90) / length);
+          let left = x;
+          rest.forEach((f, index) => {
+            if (wrappedIcons[f.name]) {
+              mark(f.name, left, 668, 24, index ? cool : warm);
+              left += 31;
+            }
+            label(rows[index], left, 688, width, fontSize, paper, 600);
+            left += context.measureText(rows[index]).width + 26;
+          });
+        }
+        return;
+      }
+      context.font = "800 55px " + wrappedFont;
+      const size = Math.min(55, 54 * width / context.measureText(value).width);
+      label(value, x, 668, width, Math.max(26, size), i === 2 ? accent : paper, 800);
+    });
+    canvas.setAttribute("aria-label", total + " all-time tokens. " + posterTitle + ". " +
+      stats.map(pair => pair.join(" ")).join(", ") +
+      (high ? ". Peak token use at " + peakLabel : "") + (layoutIndex === 1 ? ". " + insight : ""));
+    canvas.hidden = false;
+    canvas.toBlob((blob) => resolve(blob), "image/png");
+  });
+}
 
       function getWrappedShareBlob() {
-        if (wrappedShareBlob) return Promise.resolve(wrappedShareBlob);
-        if (!wrappedSharePromise) {
-          wrappedSharePromise = renderWrappedCard()
-            .then((blob) => {
-              wrappedShareBlob = blob;
-              return blob;
-            })
-            .catch(() => null);
-        }
+        if (!wrappedSharePromise) wrappedSharePromise = renderWrappedCard().catch(() => null);
         return wrappedSharePromise;
       }
+
+      function wirePosterOptions(selector, select) {
+        const buttons = wrappedDialog.querySelectorAll(selector);
+        buttons.forEach((button, index) => {
+          button.addEventListener("click", () => {
+            if (button.getAttribute("aria-pressed") === "true") return;
+            select(index);
+            buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+            wrappedSharePromise = null;
+            getWrappedShareBlob();
+            setWrappedShareStatus("");
+          });
+        });
+        return buttons;
+      }
+      wirePosterOptions(".wrapped-layouts button", index => { layoutIndex = index; });
+      if (!wrappedData.hourlyTokens.some(Boolean)) {
+        wrappedDialog.querySelector(".wrapped-layouts").style.display = "none";
+      }
+      const colorButtons = wirePosterOptions(".wrapped-palettes button", index => { paletteIndex = index; });
+      colorButtons.forEach((button, index) => {
+        button.style.setProperty("--swatch", "linear-gradient(135deg," + palettes[index].slice(2).join(",") + ")");
+      });
 
       function downloadWrappedImage(blob) {
         const url = URL.createObjectURL(blob);
@@ -20260,6 +20535,8 @@ window.savePreference = (key, value) => {
         if (wrappedIntro) wrappedIntro.hidden = true;
         if (wrappedStage) {
           wrappedStage.hidden = false;
+          wrappedStage.scrollTop = 0;
+          wrappedStage.querySelector(".wrapped-details").open = false;
           wrappedStage.classList.remove("is-settled");
           wrappedStage.classList.add("is-counting");
         }
@@ -20270,8 +20547,9 @@ window.savePreference = (key, value) => {
         if (wrappedCounter) wrappedCounter.textContent = "0";
         if (wrappedCaption) wrappedCaption.textContent = "Counting every request, cache read, and reply…";
         if (wrappedHeadline) {
-          wrappedHeadline.textContent = wrappedData.personality.name;
-          wrappedDialog.querySelector("[data-wrapped-reason]").textContent = wrappedData.personality.reason;
+          wrappedHeadline.textContent = posterTitle;
+          wrappedDialog.querySelector("[data-wrapped-reason]").textContent = wrappedData.personality.reason +
+            " Daily and hourly charts group tokens by session start. Each heatmap square represents one day, with the newest at bottom right.";
         }
         const duration = Math.min(3600, Math.max(1800, 1400 + String(Math.trunc(target)).length * 220));
         const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;

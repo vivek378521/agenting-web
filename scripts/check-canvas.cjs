@@ -26,6 +26,12 @@ async function main() {
       page.on("request",req=>{if (/^https?:/.test(req.url())) errors.push(req.url())});
       const fits = async () => assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.goto(url("index.html"));
+      const wrapped = page.locator(".wrapped-preview");
+      assert.equal(await wrapped.getAttribute("href"), "./demo#wrapped");
+      await wrapped.scrollIntoViewIfNeeded();
+      await wrapped.locator("img").evaluate(img => img.decode());
+      assert.equal(await wrapped.locator("img").evaluate(img => img.naturalWidth), 1200);
+      await page.evaluate(() => window.scrollTo(0,0));
       await fits();
       assert.equal(await page.locator(".hero-actions a").first().getAttribute("href"), "./demo#canvas");
       await page.locator(".quick-toggle").click();

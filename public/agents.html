@@ -57,7 +57,7 @@
         </div>
         <form class="request" action="/api/leaderboard" method="get">
           <label>Agent
-            <select name="agent"><option value="">All agents</option><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="opencode">OpenCode</option><option value="hermes">Hermes</option><option value="dsh">DeepSeek Harness</option></select>
+            <select name="agent"><option value="">All agents</option><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="opencode">OpenCode</option><option value="hermes">Hermes</option><option value="dsh">DeepSeek Harness</option><option value="t3">T3 Code</option></select>
           </label>
           <label>Public name<input type="search" name="q" placeholder="Optional" maxlength="64"></label>
           <label>Rows per page<input type="number" name="limit" min="1" max="100" value="5" required></label>
@@ -82,7 +82,7 @@
         </div>
       </section>
       <section id="local" class="guide-grid">
-        <div><span class="eyebrow">Private data</span><h2>Check your own usage</h2><p>Read local history from Codex, Claude Code, OpenCode, Hermes and DeepSeek Harness. The hosted demo uses fictional sessions.</p><a href="/#install">All installation options ↗</a></div>
+        <div><span class="eyebrow">Private data</span><h2>Check your own usage</h2><p>Read local history from Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code. The hosted demo uses fictional sessions.</p><a href="/#install">All installation options ↗</a></div>
         <div>
           <p>With Python 3.11+ and pipx, install once and open the dashboard.</p>
           <div class="line install"><code id="install-local">pipx install codex-stats

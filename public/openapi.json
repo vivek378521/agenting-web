@@ -58,7 +58,8 @@
                 "claude",
                 "opencode",
                 "hermes",
-                "dsh"
+                "dsh",
+                "t3"
               ]
             }
           }

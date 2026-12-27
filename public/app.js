@@ -6,6 +6,7 @@ const CLI_LABELS = {
   claude: "Claude Code",
   hermes: "Hermes",
   dsh: "DeepSeek Harness",
+  t3: "T3 Code",
 };
 
 const rowsBody = document.querySelector("[data-rows]");

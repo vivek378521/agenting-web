@@ -139,11 +139,9 @@
 .personality { background:radial-gradient(ellipse at bottom right,#343e97,transparent 75%),var(--navy); color:white; display:flex; flex-direction:column; }
 .personality h3 span { color:var(--aqua); }
 .personality p { color:#bdc7e8; margin-bottom:12px; }
-.home .wrapped-art { flex:1; display:flex; align-items:center; align-self:stretch; width:100%; max-width:none; aspect-ratio:auto; background:none; isolation:isolate; min-height:175px; }
-.home .wrapped-art canvas { left:auto; right:-5%; translate:none; width:56%; z-index:-1; }
-.wrapped-art small { display:block; color:var(--aqua); text-transform:uppercase; font:600 12px ui-monospace,monospace; letter-spacing:.1em; }
-.wrapped-art strong { display:block; font-size:clamp(29px,3.1vw,46px); letter-spacing:-.055em; }
-.wrapped-art span { color:#c8d3f2; font-size:15px; }
+.personality .wrapped-preview { display:block; margin:auto 0; border-radius:14px; }
+.wrapped-preview img { display:block; width:100%; height:auto; border-radius:inherit; box-shadow:0 0 0 1px #ffffff24, 0 12px 32px #07042145; }
+.wrapped-preview:hover img, .wrapped-preview:focus-visible img { box-shadow:0 0 0 2px var(--aqua); }
 .more-reports { gap:14px 34px; align-items:center; flex-wrap:wrap; justify-content:center; margin-top:30px; }
 .home .install-section { border-top:1px solid var(--line); }
 
@@ -176,7 +174,6 @@ body:has(#film[open]) { overflow:hidden; }
   .feature,.feature.usage,.feature.personality { grid-column:auto; }
   .year-sample { max-width:476px; }
   .branch { max-width:650px; width:100%; margin:auto; }
-  .home .wrapped-art canvas { max-width:300px; }
   .metrics:not([hidden]) { float:right; }
 }
 @media(max-width:560px) {
@@ -203,10 +200,6 @@ body:has(#film[open]) { overflow:hidden; }
   .projects dt::before { margin-right:5px; }
   .year-sample { gap:2px; }
   .rhythm-foot { gap:24px; }
-  .home .wrapped-art { min-height:146px; }
-  .home .wrapped-art canvas { width:48%; right:-6%; }
-  .wrapped-art span { display:block; max-width:140px; }
-  .wrapped-art strong { font-size:25px; }
   .film-steps { gap:6px; padding:10px; }
   #film .film-steps button { flex:auto; font-size:12px; }
 }
