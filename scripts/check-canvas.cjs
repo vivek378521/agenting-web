@@ -36,10 +36,16 @@ async function main() {
       assert.equal(await page.locator(".hero-actions a").first().getAttribute("href"), "./demo#canvas");
       await page.locator(".quick-toggle").click();
       assert(await page.locator("#quick-install").isVisible());
-      assert.equal(await page.locator("#quick-command").textContent(),await page.locator("#cmd-run").textContent());
+      assert.equal(await page.locator("#quick-command").textContent(),await page.locator("#cmd-pipx").textContent());
       await fits();
       await page.locator(".quick-toggle").click();
       assert.equal(await page.locator("#screen-link strong").innerText(),"Open Agent Canvas ↗");
+      assert(await page.locator("#sample-board").isVisible());
+      await page.locator(".sample-tasks button").last().click();
+      assert.match(await page.locator(".sample-reply").innerText(), /12 tests passed/);
+      await page.locator(".sample-tasks button").first().click();
+      assert.match(await page.locator(".sample-reply").innerText(), /two devices/);
+      await page.locator('[aria-controls="sample-canvas"]').click();
       const link=page.locator(".canvas-try");
       assert.equal(await link.getAttribute("href"),"./demo#canvas");
       const chartData = await page.evaluate(() => series);
@@ -194,6 +200,9 @@ async function main() {
       await probe.setViewportSize({width,height:900});
       await probe.goto(url("index.html"));
       assert(await probe.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), "Overflow at "+width);
+      const tasks = await probe.locator(".sample-tasks button").evaluateAll(cards=>cards.map(c=>c.getBoundingClientRect().toJSON()));
+      assert(tasks[0].width > 0 && tasks[0].right < tasks[1].left && tasks[1].right < tasks[2].left, "Overlapping tasks at "+width);
+      await probe.locator('[aria-controls="sample-canvas"]').click();
       const bounds = await probe.locator(".run").evaluateAll(cards=>cards.map(c=>c.getBoundingClientRect().toJSON()));
       assert(bounds[1].bottom < bounds[2].top && bounds[0].right < bounds[1].left, "Overlapping nodes at "+width);
     }

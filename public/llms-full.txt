@@ -12,9 +12,11 @@ codex-stats reads local session history from Codex, Claude Code, OpenCode, Herme
 
     pipx install codex-stats
 
-For an existing pipx installation use pipx upgrade codex-stats. Open the local browser dashboard with:
+For an existing pipx installation use pipx upgrade codex-stats. Open the desktop workspace with:
 
     codex-stats
+
+Use codex-stats --browser for a browser tab. On macOS and Linux, launch Codex, Claude Code or OpenCode from Agents → Board. Open a task to see its conversation and changes. Run codex-stats again to reconnect to running terminals.
 
 Use codex-stats --snapshot for an offline HTML report without live monitoring. Use codex-stats --private for a pseudonymous offline dashboard. Reports may contain sensitive information. Treat them as private. The live app uses a local server. Embedded terminal launches require macOS or Linux and an installed harness.
 

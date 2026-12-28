@@ -1,6 +1,6 @@
 # codex-stats
 
-> Free, open-source local dashboard for Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code. Tracks agent status, token use and estimated costs. A separate, opt-in leaderboard reports public all-time usage by machine.
+> Free, open-source local desktop workspace for Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code. Tracks agent status, token use and estimated costs. A separate, opt-in leaderboard reports public all-time usage by machine.
 
 ## Start here
 

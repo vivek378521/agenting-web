@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>codex-stats | Codex and Claude Code token usage, costs and agent monitoring</title>
+  <title>codex-stats | Desktop workspace for coding agents, token usage and costs</title>
   <!-- social -->
   <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="codex-stats">
-  <meta property="og:title" content="All your agents. One dashboard. · codex-stats">
-  <meta property="og:description" content="Follow running agents, inspect requests and compare project costs. Explore a fictional dashboard or run codex-stats locally.">
+  <meta property="og:title" content="All your agents. One workspace. · codex-stats">
+  <meta property="og:description" content="Start tasks, follow conversations and review changes in a local desktop workspace. Track agent usage and costs by project.">
   <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/">
   <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
   <meta property="og:image:type" content="image/png">
@@ -17,12 +17,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="All your agents. One dashboard. · codex-stats">
-  <meta name="twitter:description" content="Follow running agents, inspect requests and compare project costs. Explore a fictional dashboard or run codex-stats locally.">
+  <meta name="twitter:title" content="All your agents. One workspace. · codex-stats">
+  <meta name="twitter:description" content="Start tasks, follow conversations and review changes in a local desktop workspace. Track agent usage and costs by project.">
   <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
   <meta name="twitter:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <!-- /social -->
-  <meta name="description" content="Track tokens, estimated costs and live sessions for Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code. Try the demo or install locally for free.">
+  <meta name="description" content="Launch Codex, Claude Code and OpenCode from a local task board. Review changes and monitor agent sessions, tokens and costs in one desktop app.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#10152e">
   <link rel="icon" href="./favicon.ico" sizes="any">
@@ -38,6 +38,7 @@
   "name": "codex-stats",
   "url": "https://codex-stats-leaderboard.vercel.app/",
   "@type": "SoftwareApplication",
+  "softwareVersion": "1.40.0",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS, Windows, Linux",
   "isAccessibleForFree": true,
@@ -74,9 +75,9 @@
     <main id="main">
       <section class="hero-split" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <a class="eyebrow release-link" href="https://github.com/vivek378521/codex-stats/releases/tag/v1.39.0">What’s new in v1.39.0 ↗</a>
-          <h1 id="hero-title">All your agents.<br><em>One dashboard.</em></h1>
-          <p class="lede">Spot agents waiting for a reply. Trace token usage and estimated costs back to each project. Free, local, and no account required.</p>
+          <a class="eyebrow release-link" href="https://github.com/vivek378521/codex-stats/releases/tag/v1.40.0">What’s new in v1.40.0 ↗</a>
+          <h1 id="hero-title">All your agents.<br><em>One workspace.</em></h1>
+          <p class="lede">Start a task, answer your agents and review changes in one desktop window. Track tokens and costs by project. Free and local, with no account required.</p>
           <div class="hero-actions">
             <a class="button-primary" href="./demo#canvas">Try the demo <span aria-hidden="true">↗</span></a>
             <a class="button-ghost" href="#install">Install ↓</a>
@@ -86,21 +87,51 @@
             <a class="film-link" href="./assets/agent-canvas.mp4" data-film><span aria-hidden="true">▶</span> Watch demo <time>0:32</time></a>
           </div>
           <div id="quick-install" hidden>
-            <div>macOS &amp; Linux <a href="./run.sh">Read installer ↗</a></div>
+            <div>Python 3.11+ and pipx <a href="#install">Upgrade options ↓</a></div>
             <code id="quick-command"></code>
             <div><a href="#install">All install options ↓</a><button type="button" data-copy-target="quick-command">Copy command</button></div>
           </div>
         </div>
         <div id="tour" class="branch">
           <div class="branch-heading">
-            <strong>Agent Canvas</strong>
+            <strong>Task Board</strong>
             <div class="tour-switch" role="group" aria-label="Interactive sample" hidden>
-              <button aria-controls="sample-canvas" aria-pressed="true">Canvas</button>
+              <button aria-controls="sample-board" aria-pressed="true">Board</button>
+              <button aria-controls="sample-canvas" aria-pressed="false">Canvas</button>
               <button aria-controls="sample-usage" aria-pressed="false">Usage</button>
             </div>
             <span>Sample data</span>
           </div>
-          <div id="sample-canvas">
+          <div id="sample-board">
+            <div class="board-sample">
+              <div class="sample-tasks">
+                <div>
+                  <strong>In progress</strong>
+                  <button type="button" aria-pressed="false" data-reply="I’m checking how the reader handles edits made on two devices." data-meta="Codex · Working">
+                    <small>Codex</small>Add reading list sync<span>Working</span>
+                  </button>
+                </div>
+                <div>
+                  <strong>Needs me</strong>
+                  <button type="button" aria-pressed="true" data-reply="Should I keep both copies when a saved article changes offline?" data-meta="Claude Code · Waiting for input">
+                    <small>Claude Code</small>Handle offline edits<span>Question</span>
+                  </button>
+                </div>
+                <div>
+                  <strong>Review</strong>
+                  <button type="button" aria-pressed="false" data-reply="All 12 tests passed. The retry queue now ignores duplicate saves." data-meta="OpenCode · 2 files changed">
+                    <small>OpenCode</small>Test retry logic<span>Ready</span>
+                  </button>
+                </div>
+              </div>
+              <div class="sample-reply" aria-live="polite">
+                <strong>Claude Code · Waiting for input</strong>
+                <p>Should I keep both copies when a saved article changes offline?</p>
+              </div>
+            </div>
+            <div class="branch-footer"><span>Choose a task to see its reply</span><a href="#install">Get the app ↓</a></div>
+          </div>
+          <div id="sample-canvas" hidden>
             <div class="branch-graph">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M42 50 C53 50 47 24 58 24 M42 50 C53 50 47 76 58 76"/>
@@ -284,17 +315,10 @@
       <section class="install-section" id="install" aria-labelledby="install-title">
         <div class="install-split">
           <div class="install-copy">
-            <h2 id="install-title">Run from the terminal</h2>
-            <p class="lede">On macOS or Linux, run this command to install codex-stats and open your dashboard.</p>
+            <h2 id="install-title">Open the workspace</h2>
+            <p class="lede">With Python 3.11+ and pipx, install once. Run <code>codex-stats</code> from any project to open a desktop window.</p>
 
-            <div class="install-block">
-              <div class="cmd-row">
-                <code class="cmd" id="cmd-run">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
-                <button class="copy-btn" type="button" data-copy-target="cmd-run">Copy</button>
-              </div>
-              <p class="tiny-note"><a href="./run.sh">Read the installer</a>. It uses pipx, uv, or Python 3.11+ and reuses an existing install.</p>
-            </div>
-            <details class="install-block">
+            <details class="install-block" open>
               <summary>Install or upgrade with pipx</summary>
               <div class="cmd-row">
                 <code class="cmd" id="cmd-pipx">pipx install codex-stats
@@ -307,10 +331,18 @@ codex-stats</code>
                 <button class="copy-btn" type="button" data-copy-target="cmd-upgrade">Copy</button>
               </div>
             </details>
+            <details class="install-block">
+              <summary>Shell installer for macOS and Linux</summary>
+              <div class="cmd-row">
+                <code class="cmd" id="cmd-run">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
+                <button class="copy-btn" type="button" data-copy-target="cmd-run">Copy</button>
+              </div>
+              <p class="tiny-note"><a href="./run.sh">Read the installer</a>. It uses pipx, uv, or Python 3.11+ and reuses an existing install.</p>
+            </details>
           </div>
 
           <div class="install-panel">
-            <h3>Download the desktop app</h3>
+            <h3>Standalone downloads</h3>
             <p class="muted">No Python required. Unsigned builds may need a one-time OS confirmation.</p>
             <div class="download-stack">
               <a class="download-primary" data-download-primary href="https://github.com/vivek378521/codex-stats/releases/latest">View desktop downloads</a>
@@ -332,6 +364,15 @@ codex-stats</code>
           </div>
           <div class="faq-list">
             <details class="faq-item">
+              <summary>How do I start a task?</summary>
+              <p>On macOS or Linux, install and sign in to Codex, Claude Code or OpenCode. Open Agents → Board, choose a trusted project and agent, type a task and press Enter. Choose a saved team to coordinate through Comms or enable Worktree for a separate Git branch. Open a card to read the conversation alongside changes. <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#task-workspace">Workspace guide ↗</a></p>
+            </details>
+            <details>
+              <summary>Can I close the window while an agent works?</summary>
+              <p>Yes. On macOS and Linux, run <code>codex-stats</code> again to reconnect while terminals are running. Choose End session to stop an agent. A reboot ends the processes. Windows supports monitoring and usage reports.</p>
+              <p>Use <code>codex-stats --browser</code> for a browser tab or <code>codex-stats --snapshot</code> for an offline report.</p>
+            </details>
+            <details>
               <summary>Can I start and manage agents in Canvas?</summary>
               <p>Yes. <a href="./demo#canvas">Try Agent Canvas</a> with fictional sessions. Choose <b>＋ New agent</b> to try a simulated terminal, or press Play to follow a team of agents. The hosted demo never connects to your computer.</p>
               <p>On macOS or Linux, run <code>codex-stats</code>, choose an installed harness and a trusted project folder, then launch. Type directly in the terminal, tile several windows or reopen a minimized terminal from its card. <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#interactive-agent-windows">Read the setup guide ↗</a></p>

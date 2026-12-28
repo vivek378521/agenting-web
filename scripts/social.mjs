@@ -8,8 +8,8 @@ const origin = "https://codex-stats-leaderboard.vercel.app";
 export const pages = {
   home: {
     file:"index.html", path:"/",
-    title:"All your agents. One dashboard. · codex-stats",
-    description:"Follow running agents, inspect requests and compare project costs. Explore a fictional dashboard or run codex-stats locally.",
+    title:"All your agents. One workspace. · codex-stats",
+    description:"Start tasks, follow conversations and review changes in a local desktop workspace. Track agent usage and costs by project.",
     alt:"All your agents. One dashboard. A skyline of blue, purple and mint token stacks."
   },
   demo: {

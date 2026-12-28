@@ -1,6 +1,19 @@
 # codex-stats-leaderboard
 
-The public board for [codex-stats](https://github.com/vivek378521/codex-stats) all-time token totals, plus the
+The [website](https://codex-stats-leaderboard.vercel.app/) previews the local coding workspace with fictional tasks. Select a Board card to see its latest reply, or switch to Canvas and Usage. The hosted preview never starts an agent.
+
+Install the desktop workspace with Python 3.11+ and pipx.
+
+```sh
+pipx install codex-stats
+codex-stats
+```
+
+Use `pipx upgrade codex-stats` for updates and `codex-stats --browser` to open a browser tab. See the [workspace guide](https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#task-workspace) for team launches and terminal reconnection.
+
+## Public leaderboard
+
+This repository also serves the public board for [codex-stats](https://github.com/vivek378521/codex-stats) all-time token totals, plus the
 signed endpoint that accepts submissions.
 
 ```

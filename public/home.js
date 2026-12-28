@@ -50,6 +50,16 @@ for (const view of views) {
   });
 }
 
+const tasks = document.querySelectorAll(".sample-tasks button");
+const reply = document.querySelector(".sample-reply");
+for (const task of tasks) {
+  task.addEventListener("click", () => {
+    for (const item of tasks) item.setAttribute("aria-pressed", String(item === task));
+    reply.querySelector("strong").textContent = task.dataset.meta;
+    reply.querySelector("p").textContent = task.dataset.reply;
+  });
+}
+
 const detail = document.querySelector(".day-detail");
 const bars = document.querySelector(".day-bars");
 const peak = Math.max(...series.tokens);
@@ -119,7 +129,7 @@ draw("tokens");
 // Keep the selected view link usable without loading a multi-megabyte report.
 const quickToggle = document.querySelector(".quick-toggle");
 const quickPanel = document.querySelector("#quick-install");
-document.querySelector("#quick-command").textContent = document.querySelector("#cmd-run").textContent;
+document.querySelector("#quick-command").textContent = document.querySelector("#cmd-pipx").textContent;
 quickToggle.hidden = false;
 quickToggle.addEventListener("click", () => {
   quickPanel.hidden = !quickPanel.hidden;

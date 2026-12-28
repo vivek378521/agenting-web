@@ -3,7 +3,7 @@
 #
 #   curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash
 #
-# Installs codex-stats if needed, then opens the full browser dashboard with
+# Installs codex-stats if needed, then opens the desktop workspace with
 # "Submit to Leaderboard" enabled. Nothing is published until you type a name
 # and click Publish in the dialog.
 set -euo pipefail
