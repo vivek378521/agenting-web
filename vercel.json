@@ -63,7 +63,7 @@
   "redirects": [
     {
       "source": "/leaderboard",
-      "destination": "/desk/leaderboard",
+      "destination": "https://agenting.tech/desk/leaderboard",
       "permanent": false
     },
     {
@@ -76,5 +76,6 @@
       "destination": "https://github.com/vivek378521/agenting-desk/blob/main/CHANGELOG.md",
       "permanent": false
     }
-  ]
+  ],
+  "trailingSlash": false
 }
