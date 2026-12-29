@@ -31,7 +31,7 @@ const rankCard = (() => {
       ctx.fillRect(i*19,26-i*13,13,18+i*13);
     });
     ctx.restore();
-    label("codex-stats",133,84,36);
+    label("Agenting Desk",133,84,36);
     ctx.textAlign = "right";
     const stamp = new Date().toLocaleDateString("en-US",{dateStyle:"medium"});
     label(stamp,1136,82,24,muted);
@@ -82,7 +82,7 @@ const rankCard = (() => {
     show(entry,total) {
       draw(entry,total);
       save.href = canvas.toDataURL("image/png");
-      const text = `${entry.username} ranks #${entry.rank} of ${numberFormat.format(total)} on codex-stats with ${formatTokens(entry.totalTokens)} all-time tokens. ${numberFormat.format(entry.sessions)} sessions · ${numberFormat.format(entry.requests)} requests.`;
+      const text = `${entry.username} ranks #${entry.rank} of ${numberFormat.format(total)} on Agenting Desk with ${formatTokens(entry.totalTokens)} all-time tokens. ${numberFormat.format(entry.sessions)} sessions · ${numberFormat.format(entry.requests)} requests.`;
       canvas.setAttribute("aria-label",text);
       const url = new URL(document.querySelector('link[rel="canonical"]').href);
       url.searchParams.set("q",entry.username);

@@ -122,7 +122,7 @@ async function setup(scenes) {
     c.fillStyle=bg; c.fillRect(0,0,1440,900);
     c.fillStyle="#62e4dc";
     c.font="650 22px system-ui";
-    c.fillText("codex-stats    /    "+(report?"DASHBOARD":"AGENT CANVAS"),50,55);
+    c.fillText("Agenting Desk    /    "+(report?"DASHBOARD":"AGENT CANVAS"),50,55);
     c.fillStyle="#bdc7e7"; c.font="500 21px system-ui"; c.textAlign="right";
     c.fillText("Fictional sessions",1390,55); c.textAlign="left";
     c.font="bold 46px system-ui"; c.fillStyle="white";

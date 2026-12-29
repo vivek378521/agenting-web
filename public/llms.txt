@@ -1,22 +1,22 @@
-# codex-stats
+# Agenting Desk
 
 > Free, open-source local desktop workspace for Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code. Tracks agent status, token use and estimated costs. A separate, opt-in leaderboard reports public all-time usage by machine.
 
 ## Start here
 
-- [Agent guide](https://codex-stats-leaderboard.vercel.app/agents): Local setup, privacy, API parameters and examples.
-- [Full text guide](https://codex-stats-leaderboard.vercel.app/llms-full.txt): Plain text for clients without a browser.
-- [Install](https://codex-stats-leaderboard.vercel.app/#install): CLI and desktop options.
-- [Fictional demo](https://codex-stats-leaderboard.vercel.app/demo#canvas): Sample sessions only.
-- [Source](https://github.com/vivek378521/codex-stats): CLI source and usage documentation.
-- [Python package](https://pypi.org/project/codex-stats/): Python 3.11 or later.
-- [Desktop releases](https://github.com/vivek378521/codex-stats/releases/latest): macOS, Linux and Windows.
+- [Agent guide](https://agenting.tech/agents): Local setup, privacy, API parameters and examples.
+- [Full text guide](https://agenting.tech/llms-full.txt): Plain text for clients without a browser.
+- [Install](https://agenting.tech/desk#install): CLI and desktop options.
+- [Fictional demo](https://agenting.tech/demo#canvas): Sample sessions only.
+- [Source](https://github.com/vivek378521/agenting-desk): CLI source and usage documentation.
+- [Python package](https://pypi.org/project/agenting-desk/): Python 3.11 or later.
+- [Desktop releases](https://github.com/vivek378521/agenting-desk/releases/latest): macOS, Linux and Windows.
 
 ## Public leaderboard
 
-- [Rankings](https://codex-stats-leaderboard.vercel.app/leaderboard/): Voluntary submissions. A display name can appear on several machines.
-- [OpenAPI](https://codex-stats-leaderboard.vercel.app/openapi.json): Read-only GET interface without authentication.
-- [Top five as JSON](https://codex-stats-leaderboard.vercel.app/api/leaderboard?limit=5): Live public data. Global rank is based on all-time tokens across tools.
-- [Claude Code example](https://codex-stats-leaderboard.vercel.app/api/leaderboard?agent=claude&limit=5): Filters machines by tool use while retaining global rank.
+- [Rankings](https://agenting.tech/desk/leaderboard): Voluntary submissions. A display name can appear on several machines.
+- [OpenAPI](https://agenting.tech/openapi.json): Read-only GET interface without authentication.
+- [Top five as JSON](https://agenting.tech/api/leaderboard?limit=5): Live public data. Global rank is based on all-time tokens across tools.
+- [Claude Code example](https://agenting.tech/api/leaderboard?agent=claude&limit=5): Filters machines by tool use while retaining global rank.
 
 Personal spend and session history require the local app. The public API cannot read a visitor's machine. Keep local files and credentials private. Publishing is a separate user-confirmed action.

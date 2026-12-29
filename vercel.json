@@ -8,22 +8,73 @@
     {
       "source": "/api/submit",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     },
     {
       "source": "/run.sh",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
       ]
     },
     {
       "source": "/wrapped.sh",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
       ]
+    },
+    {
+      "source": "/desk/install.sh",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/desk/install.sh",
+      "destination": "/run.sh"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/leaderboard",
+      "destination": "/desk/leaderboard",
+      "permanent": false
+    },
+    {
+      "source": "/desk/docs",
+      "destination": "https://github.com/vivek378521/agenting-desk/blob/main/docs/usage.md",
+      "permanent": false
+    },
+    {
+      "source": "/desk/changelog",
+      "destination": "https://github.com/vivek378521/agenting-desk/blob/main/CHANGELOG.md",
+      "permanent": false
     }
   ]
 }

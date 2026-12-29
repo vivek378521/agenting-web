@@ -37,14 +37,10 @@ async function capture(browser) {
   await page.mouse.move(0,0);
   await shot("project");
   await page.locator("[data-theme-switch]").click();
-  await page.locator(".personal:visible input").fill("10");
-  await page.locator(".personal:visible input").blur();
-  await page.mouse.move(0,0);
-  await page.evaluate(() => scrollTo(0,document.body.scrollHeight));
+  await page.goto(pathToFileURL(resolve(root, "demo.html")).href+"?scene=activity#activity");
+  await page.waitForSelector(".personal:visible .calendar");
   await shot("graphs");
-  await page.locator('[data-action="open-wrapped"]').click();
-  await page.locator("[data-wrapped-go]").click();
-  await page.mouse.move(0,0);
+  await page.goto(pathToFileURL(resolve(root, "demo.html")).href+"?scene=wrapped#wrapped");
   await page.waitForSelector("[data-wrapped-reveal]");
   await shot("wrapped");
   await page.close();
@@ -87,7 +83,7 @@ async function setup(frames) {
     ctx.fillRect(0,0,1440,900);
     ctx.font="600 22px system-ui";
     ctx.fillStyle="#9fafff";
-    ctx.fillText("codex-stats   /   DEMO",56,54);
+    ctx.fillText("Agenting Desk   /   DEMO",56,54);
     ctx.font="bold 42px system-ui";
     ctx.fillStyle="white";
     ctx.fillText(titles[step],54,113);

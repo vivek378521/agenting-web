@@ -163,10 +163,10 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  const requested = ["/tour", "/demo", "/agents"].includes(url.pathname) ? url.pathname + ".html"
-    : url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
-  if (requested === "/leaderboard") {
-    res.writeHead(301, { Location: "/leaderboard/" });
+  const requested = ["/tour", "/demo", "/agents", "/desk", "/desk/leaderboard"].includes(url.pathname) ? url.pathname + ".html"
+    : url.pathname === "/desk/install.sh" ? "/run.sh" : url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
+  if (["/leaderboard", "/leaderboard/"].includes(url.pathname)) {
+    res.writeHead(301, { Location: "/desk/leaderboard" + url.search });
     res.end();
     return;
   }

@@ -1,435 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>codex-stats | Desktop workspace for coding agents, token usage and costs</title>
-  <!-- social -->
-  <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="codex-stats">
-  <meta property="og:title" content="All your agents. One workspace. · codex-stats">
-  <meta property="og:description" content="Start tasks, follow conversations and review changes in a local desktop workspace. Track agent usage and costs by project.">
-  <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/">
-  <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="All your agents. One workspace. · codex-stats">
-  <meta name="twitter:description" content="Start tasks, follow conversations and review changes in a local desktop workspace. Track agent usage and costs by project.">
-  <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
-  <meta name="twitter:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
-  <!-- /social -->
-  <meta name="description" content="Launch Codex, Claude Code and OpenCode from a local task board. Review changes and monitor agent sessions, tokens and costs in one desktop app.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#10152e">
-  <link rel="icon" href="./favicon.ico" sizes="any">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./home.css">
-  <noscript><style>[data-copy-target]{display:none}</style></noscript>
-  <link rel="help" type="text/plain" href="/llms.txt" title="Documentation for AI agents">
-  <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json">
-  <link rel="service-doc" type="text/html" href="/agents">
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "name": "codex-stats",
-  "url": "https://codex-stats-leaderboard.vercel.app/",
-  "@type": "SoftwareApplication",
-  "softwareVersion": "1.40.0",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "macOS, Windows, Linux",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "Local coding agent usage, token and cost analytics for Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code.",
-  "sameAs": [
-    "https://github.com/vivek378521/codex-stats",
-    "https://pypi.org/project/codex-stats/"
-  ],
-  "downloadUrl": "https://github.com/vivek378521/codex-stats/releases/latest"
-}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenting — Bespoke developer tools</title>
+<meta name="description" content="We build bespoke developer tools. Meet Agenting Desk, a local workspace for running coding agents and reviewing their work.">
+<link rel="canonical" href="https://agenting.tech/">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="Agenting — Bespoke developer tools">
+<meta property="og:url" content="https://agenting.tech/">
+<meta property="og:image" content="https://agenting.tech/assets/share-home-c55ed348c6.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  if (["#install", "#features", "#walkthrough"].includes(location.hash)) {
+    location.replace("/desk" + location.search + location.hash);
+  }
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 6vw;max-width:1380px;background:#101225;color:#fafaff;font:17px/1.55 system-ui,sans-serif}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+header,footer{padding:24px 0;font-size:15px}
+header strong{font-size:23px;letter-spacing:-1px}
+strong span,em{color:#a7ffc9;font-style:normal}
+a{color:inherit;text-underline-offset:5px}
+nav a{text-decoration:none}
+a:hover{color:#a7ffc9}
+h1{font-size:clamp(42px,7.6vw,108px);line-height:1.01;letter-spacing:-.07em;margin:8vh 0}
+article{display:grid;grid-template-columns:45% 55%;border:1px solid #464c78;border-radius:24px;background:#1b1f3a;overflow:hidden;align-items:center}
+section{padding:clamp(25px,4vw,60px)}
+small{color:#b5bbfc;font:13px monospace;letter-spacing:.12em}
+h2{font-size:clamp(32px,3.7vw,58px);letter-spacing:-.055em;margin:12px 0 0}
+p,footer{color:#c4c9df}
+section a{display:inline-block;padding:12px 20px;border-radius:9px;color:#101225;background:#a7ffc9;text-decoration:none;font-weight:650;margin:10px 0}
+section a:hover{background:white;color:#101225}
+img{width:100%;display:block}
+@media(max-width:760px){article{grid-template-columns:1fr}nav{gap:12px}body{padding:0 4vw}header{font-size:14px}h1{margin:6vh 0}}
+</style>
 </head>
-<body class="home">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page">
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="codex-stats home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">codex-stats</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="./demo">Demo</a>
-        <a href="#install">Install</a>
-        <a href="./leaderboard/">Leaderboard</a>
-        <a href="/agents">For agents</a>
-      </nav>
-    </header>
-
-    <main id="main">
-      <section class="hero-split" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <a class="eyebrow release-link" href="https://github.com/vivek378521/codex-stats/releases/tag/v1.40.0">What’s new in v1.40.0 ↗</a>
-          <h1 id="hero-title">All your agents.<br><em>One workspace.</em></h1>
-          <p class="lede">Start a task, answer your agents and review changes in one desktop window. Track tokens and costs by project. Free and local, with no account required.</p>
-          <div class="hero-actions">
-            <a class="button-primary" href="./demo#canvas">Try the demo <span aria-hidden="true">↗</span></a>
-            <a class="button-ghost" href="#install">Install ↓</a>
-          </div>
-          <div class="hero-extras">
-            <button type="button" class="quick-toggle" aria-expanded="false" aria-controls="quick-install" hidden><span aria-hidden="true">›_</span> Terminal install</button>
-            <a class="film-link" href="./assets/agent-canvas.mp4" data-film><span aria-hidden="true">▶</span> Watch demo <time>0:32</time></a>
-          </div>
-          <div id="quick-install" hidden>
-            <div>Python 3.11+ and pipx <a href="#install">Upgrade options ↓</a></div>
-            <code id="quick-command"></code>
-            <div><a href="#install">All install options ↓</a><button type="button" data-copy-target="quick-command">Copy command</button></div>
-          </div>
-        </div>
-        <div id="tour" class="branch">
-          <div class="branch-heading">
-            <strong>Task Board</strong>
-            <div class="tour-switch" role="group" aria-label="Interactive sample" hidden>
-              <button aria-controls="sample-board" aria-pressed="true">Board</button>
-              <button aria-controls="sample-canvas" aria-pressed="false">Canvas</button>
-              <button aria-controls="sample-usage" aria-pressed="false">Usage</button>
-            </div>
-            <span>Sample data</span>
-          </div>
-          <div id="sample-board">
-            <div class="board-sample">
-              <div class="sample-tasks">
-                <div>
-                  <strong>In progress</strong>
-                  <button type="button" aria-pressed="false" data-reply="I’m checking how the reader handles edits made on two devices." data-meta="Codex · Working">
-                    <small>Codex</small>Add reading list sync<span>Working</span>
-                  </button>
-                </div>
-                <div>
-                  <strong>Needs me</strong>
-                  <button type="button" aria-pressed="true" data-reply="Should I keep both copies when a saved article changes offline?" data-meta="Claude Code · Waiting for input">
-                    <small>Claude Code</small>Handle offline edits<span>Question</span>
-                  </button>
-                </div>
-                <div>
-                  <strong>Review</strong>
-                  <button type="button" aria-pressed="false" data-reply="All 12 tests passed. The retry queue now ignores duplicate saves." data-meta="OpenCode · 2 files changed">
-                    <small>OpenCode</small>Test retry logic<span>Ready</span>
-                  </button>
-                </div>
-              </div>
-              <div class="sample-reply" aria-live="polite">
-                <strong>Claude Code · Waiting for input</strong>
-                <p>Should I keep both copies when a saved article changes offline?</p>
-              </div>
-            </div>
-            <div class="branch-footer"><span>Choose a task to see its reply</span><a href="#install">Get the app ↓</a></div>
-          </div>
-          <div id="sample-canvas" hidden>
-            <div class="branch-graph">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M42 50 C53 50 47 24 58 24 M42 50 C53 50 47 76 58 76"/>
-                <path class="travel" d="M42 50 C53 50 47 24 58 24 M42 50 C53 50 47 76 58 76"/>
-              </svg>
-              <a class="run parent" href="./demo#parent">
-                <div><i class="robot" aria-hidden="true"></i><strong>Codex</strong></div>
-                <b>Add reading list sync</b>
-                <div><span>Working</span><small>27k tokens</small></div>
-              </a>
-              <a class="run waiting" href="./demo#waiting">
-                <div><i class="robot" aria-hidden="true"></i><strong>Subagent</strong></div>
-                <b>Check duplicates</b>
-                <div><span>Needs you</span><small>6k tokens</small></div>
-              </a>
-              <a class="run offline" href="./demo#offline">
-                <div><i class="robot" aria-hidden="true"></i><strong>Subagent</strong></div>
-                <b>Test offline sync</b>
-                <div><span>Working</span><small>5k tokens</small></div>
-              </a>
-            </div>
-            <div class="branch-footer"><span>Choose a card to inspect it</span><a class="canvas-try" href="./demo#canvas">Open Canvas ↗</a></div>
-          </div>
-          <div id="sample-usage" hidden>
-            <div class="sample-week">
-              <div class="day-detail" aria-live="polite" aria-atomic="true">
-                <span></span><strong></strong><small></small>
-              </div>
-              <div class="day-bars" role="group" aria-label="Daily tokens, April 17 to 23"></div>
-            </div>
-            <div class="branch-footer"><span>Choose a day</span><a href="./demo#timeline">Explore Analytics ↗</a></div>
-          </div>
-        </div>
-      </section>
-      <div class="agents" aria-label="Supported tools"><span>Codex</span><span>Claude Code</span><span>OpenCode</span><span>Hermes</span><span>DeepSeek Harness</span><span>T3 Code</span></div>
-
-      <dialog id="film" aria-label="Product walkthrough">
-        <div class="film-bar"><strong>Product walkthrough</strong><button type="button" aria-label="Close video">×</button></div>
-        <video controls playsinline muted preload="none" width="1440" height="900" poster="./assets/agent-canvas.jpg"
-               aria-label="A 32-second silent product walkthrough" aria-describedby="film-description">
-          <source src="./assets/agent-canvas.mp4" type="video/mp4">
-          <source src="./assets/agent-canvas.webm" type="video/webm">
-          <a href="./assets/agent-canvas.mp4">Download the walkthrough</a>
-        </video>
-        <div class="film-steps" aria-label="Jump to a scene">
-          <button data-seek="0">Canvas</button><button data-seek="6">Input requests</button>
-          <button data-seek="18">Tokens</button><button data-seek="21.5">Projects</button>
-          <button data-seek="25">Activity</button><button data-seek="28.5">Wrapped</button>
-        </div>
-        <details><summary>Video description</summary>
-          <p id="film-description">Codex delegates two checks while Claude Code updates a map. A subagent needs input. Its inspector shows a pending tool call. After a reply in Codex both checks finish. A week of sample history shows a 296,000-token peak, two projects’ estimated costs, an eight-day streak, and a Token Wrapped card.</p>
-        </details>
-      </dialog>
-
-      <section class="product-preview" id="features" aria-labelledby="product-heading">
-        <p class="eyebrow">Interactive demo</p>
-        <h2 id="product-heading">Explore the dashboard</h2>
-        <div class="preview-layout">
-          <div class="view-picker" role="group" aria-label="Dashboard preview">
-            <button type="button" data-screen="canvas" aria-pressed="true">
-              <strong>Agent Canvas</strong><span>Trace tasks across subagents.</span>
-            </button>
-            <button type="button" data-screen="timeline" aria-pressed="false">
-              <strong>Analytics</strong><span>Find the busiest sessions by day.</span>
-            </button>
-            <button type="button" data-screen="workspace" aria-pressed="false">
-              <strong>Projects</strong><span>Compare costs across projects.</span>
-            </button>
-            <button type="button" data-screen="home" aria-pressed="false">
-              <strong>Overview</strong><span>Chart daily tokens and costs.</span>
-            </button>
-            <button type="button" data-screen="board" aria-pressed="false">
-              <strong>Board</strong><span>See who needs your input.</span>
-            </button>
-            <button type="button" data-screen="comms" aria-pressed="false">
-              <strong>Comms rooms</strong><span>Follow messages between agents.</span>
-            </button>
-          </div>
-          <div class="product-screen">
-            <a href="./demo#canvas" id="screen-link">
-              <img width="1280" height="800" src="./assets/preview-canvas.jpg" alt="Agent Canvas showing connected sessions in a sample project" loading="lazy">
-              <div class="screen-caption"><span>Fictional sessions</span><strong aria-live="polite">Open Agent Canvas ↗</strong></div>
-            </a>
-          </div>
-        </div>
-        <div class="demo-shortcuts">
-          <a href="./demo#list">Browse by project in List ↗</a>
-          <a href="./demo#waiting">Inspect a waiting agent ↗</a>
-          <span>Inside the demo, press <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd> to search, then ↑ or ↓ to choose a result.</span>
-        </div>
-      </section>
-
-      <section class="explore" id="reports" aria-labelledby="explore-title">
-        <div class="explore-heading">
-          <div><p class="eyebrow">Explore sample data</p><h2 id="explore-title">Where did your tokens go?</h2></div>
-          <a href="./tour">Dashboard tour · 24s ↗</a>
-        </div>
-        <div class="feature-grid">
-          <article class="feature usage">
-            <h3><a href="./demo#usage">Daily usage <span>↗</span></a></h3>
-            <p>Choose a metric, then select a day to see its total.</p>
-            <div class="metrics" aria-label="Chart metric" role="group" hidden>
-              <button data-metric="tokens" aria-pressed="true">Tokens</button>
-              <button data-metric="cost" aria-pressed="false">Est. cost</button>
-              <button data-metric="sessions" aria-pressed="false">Sessions</button>
-              <button data-metric="requests" aria-pressed="false">Requests</button>
-            </div>
-            <div class="metric-value"><strong>1,168,000</strong><span>Apr 17 – 23</span></div>
-            <div class="spark">
-              <svg aria-hidden="true" viewBox="0 0 600 130" preserveAspectRatio="none">
-                <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6677ff" stop-opacity=".36"/><stop offset="1" stop-color="#6677ff" stop-opacity=".02"/></linearGradient></defs>
-                <path stroke="#e3e7f2" stroke-dasharray="5 6" d="M0 12H600 M0 66H600 M0 120H600"/>
-                <path fill="url(#wash)" data-area d="M0 88L100 57L200 12L300 106L400 15L500 51L600 97V130H0Z"/>
-                <path fill="none" stroke="#5363ee" stroke-width="3" vector-effect="non-scaling-stroke" data-curve d="M0 88L100 57L200 12L300 106L400 15L500 51L600 97"/>
-              </svg>
-              <div class="points"></div>
-            </div>
-            <div class="dates" aria-hidden="true"><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></div>
-          </article>
-          <article class="feature projects">
-            <h3><a href="./demo#projects">Project costs <span>↗</span></a></h3>
-            <p>See where the week’s estimated $3.55 went.</p>
-            <div class="split-key" aria-hidden="true"><i></i><i></i><i></i></div>
-            <dl>
-              <div><dt>trail-map</dt><dd>760k tokens</dd><dd>$2.31</dd></div>
-              <div><dt>notebook</dt><dd>248k tokens</dd><dd>$0.75</dd></div>
-              <div><dt>book-club</dt><dd>160k tokens</dd><dd>$0.49</dd></div>
-            </dl>
-            <a href="./demo#cost">See daily spend ↗</a>
-          </article>
-          <article class="feature rhythm">
-            <h3><a href="./demo#activity">Activity &amp; streaks <span>↗</span></a></h3>
-            <p>See which days you worked across the past year.</p>
-            <div class="year-sample" aria-label="Last 24 weeks of sample activity" role="img">
-              <i></i><i data-level="1"></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="3"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="3"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="4"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="2"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="2"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i data-level="4"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="2"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="3"></i><i data-level="2"></i><i data-level="3"></i><i data-level="1"></i><i data-level="4"></i><i data-level="2"></i><i data-level="3"></i>
-            </div>
-            <div class="rhythm-foot"><div><strong>8 days</strong>Current streak</div><div><strong>18 sessions</strong>Sample week</div></div>
-          </article>
-          <article class="feature personality">
-            <h3><a href="./demo#wrapped">Token Wrapped <span>↗</span></a></h3>
-            <p>See your peak hour, model mix and best streak. Try Skyline or Clock with sample data.</p>
-            <a class="wrapped-preview" href="./demo#wrapped" aria-label="Try Token Wrapped with fictional data">
-              <img src="./assets/wrapped-skyline.png" width="1200" height="720" loading="lazy" decoding="async"
-                   alt="Fictional Skyline card showing 105M tokens, a 10 PM peak and a 27-day streak">
-            </a>
-          </article>
-        </div>
-        <div class="insight-preview">
-          <div><h3>Which agent costs less on the same project?</h3>
-          <p>Compare spend per editing session, tool errors and cache reuse in the interactive sample.</p></div>
-          <a href="./demo#insights">Compare agents ↗</a>
-        </div>
-        <div class="more-reports"><a href="./demo#graphs">Charts &amp; trends ↗</a><a href="./demo#stats">Session stats ↗</a><a href="./leaderboard/">Public leaderboard ↗</a></div>
-      </section>
-      <section class="companion-preview" aria-labelledby="companion-title">
-        <div>
-          <p class="eyebrow">macOS companion</p>
-          <h2 id="companion-title">Check on agents from the menu bar</h2>
-          <p>See working agents, pending requests and today’s estimated spend while you stay in your editor. Open the dashboard or start a new agent from the same menu.</p>
-          <p class="companion-note">The companion runs from the project checkout with Swift and a matching CLI.</p>
-          <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#monitor-local-work">Read the macOS setup guide ↗</a>
-        </div>
-        <div class="menu-example" aria-label="Illustrative macOS menu with fictional data">
-          <div><b>2 working · 1 awaiting input</b><span>Sample</span></div>
-          <p>Today · $0.42 estimated</p><p>72,000 tokens · 3 sessions</p>
-          <p class="menu-rule">notebook · 2</p><p>trail-map · 1</p>
-          <div class="menu-rule"><a href="./demo#home">Open dashboard ↗</a></div>
-          <a href="./demo?launch=1#canvas">Simulate a new agent ↗</a>
-        </div>
-      </section>
-      <section class="agent-entry" aria-labelledby="agent-title">
-        <div>
-          <h2 id="agent-title">Working with an AI assistant?</h2>
-          <p>Give it the setup guide for private usage reports or a read-only API for public rankings.</p>
-        </div>
-        <a class="button-primary" href="/agents">Read the guide ↗</a>
-        <button data-copy-target="setup-prompt" type="button">Copy setup prompt</button>
-        <span hidden id="setup-prompt">Read https://codex-stats-leaderboard.vercel.app/llms-full.txt and help me check my coding agent usage locally. Ask which operating system I use if needed. Explain the commands before installation. Keep my reports private and do not publish anything.</span>
-      </section>
-
-      <section class="install-section" id="install" aria-labelledby="install-title">
-        <div class="install-split">
-          <div class="install-copy">
-            <h2 id="install-title">Open the workspace</h2>
-            <p class="lede">With Python 3.11+ and pipx, install once. Run <code>codex-stats</code> from any project to open a desktop window.</p>
-
-            <details class="install-block" open>
-              <summary>Install or upgrade with pipx</summary>
-              <div class="cmd-row">
-                <code class="cmd" id="cmd-pipx">pipx install codex-stats
-codex-stats</code>
-                <button class="copy-btn" type="button" data-copy-target="cmd-pipx">Copy</button>
-              </div>
-              <p class="tiny-note">Already installed with pipx? Upgrade to the latest release.</p>
-              <div class="cmd-row">
-                <code class="cmd" id="cmd-upgrade">pipx upgrade codex-stats</code>
-                <button class="copy-btn" type="button" data-copy-target="cmd-upgrade">Copy</button>
-              </div>
-            </details>
-            <details class="install-block">
-              <summary>Shell installer for macOS and Linux</summary>
-              <div class="cmd-row">
-                <code class="cmd" id="cmd-run">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
-                <button class="copy-btn" type="button" data-copy-target="cmd-run">Copy</button>
-              </div>
-              <p class="tiny-note"><a href="./run.sh">Read the installer</a>. It uses pipx, uv, or Python 3.11+ and reuses an existing install.</p>
-            </details>
-          </div>
-
-          <div class="install-panel">
-            <h3>Standalone downloads</h3>
-            <p class="muted">No Python required. Unsigned builds may need a one-time OS confirmation.</p>
-            <div class="download-stack">
-              <a class="download-primary" data-download-primary href="https://github.com/vivek378521/codex-stats/releases/latest">View desktop downloads</a>
-              <div class="download-alts">
-                <a data-download="mac" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-arm64.dmg">macOS Apple Silicon</a>
-                <a data-download="mac-intel" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-x86_64.dmg">macOS Intel</a>
-                <a data-download="windows" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Windows-x64.zip">Windows</a>
-                <a data-download="linux" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Linux-x64.tar.gz">Linux</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="faq-section" id="faq" aria-labelledby="faq-title">
-        <div class="faq-split">
-          <div class="section-head">
-            <h2 id="faq-title">Common questions</h2>
-          </div>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>How do I start a task?</summary>
-              <p>On macOS or Linux, install and sign in to Codex, Claude Code or OpenCode. Open Agents → Board, choose a trusted project and agent, type a task and press Enter. Choose a saved team to coordinate through Comms or enable Worktree for a separate Git branch. Open a card to read the conversation alongside changes. <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#task-workspace">Workspace guide ↗</a></p>
-            </details>
-            <details>
-              <summary>Can I close the window while an agent works?</summary>
-              <p>Yes. On macOS and Linux, run <code>codex-stats</code> again to reconnect while terminals are running. Choose End session to stop an agent. A reboot ends the processes. Windows supports monitoring and usage reports.</p>
-              <p>Use <code>codex-stats --browser</code> for a browser tab or <code>codex-stats --snapshot</code> for an offline report.</p>
-            </details>
-            <details>
-              <summary>Can I start and manage agents in Canvas?</summary>
-              <p>Yes. <a href="./demo#canvas">Try Agent Canvas</a> with fictional sessions. Choose <b>＋ New agent</b> to try a simulated terminal, or press Play to follow a team of agents. The hosted demo never connects to your computer.</p>
-              <p>On macOS or Linux, run <code>codex-stats</code>, choose an installed harness and a trusted project folder, then launch. Type directly in the terminal, tile several windows or reopen a minimized terminal from its card. <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#interactive-agent-windows">Read the setup guide ↗</a></p>
-            </details>
-            <details class="faq-item">
-              <summary>What can agents see in a Comms room?</summary>
-              <p>Room members can check shared tasks, recent tool activity and messages. Full conversations stay separate. An observe-only session shares activity but cannot retrieve messages. Resume an eligible session in the room to connect it.</p>
-              <p>On your machine, right-click a Canvas card to create a room. Drag another card into the frame or launch a new agent there. Use the ⋯ menu to pause sharing or delete the room without stopping agents. <a href="./demo#comms">Try a fictional handoff ↗</a></p>
-            </details>
-            <details class="faq-item">
-              <summary>When does a session need my attention?</summary>
-              <p>Only a pending input request puts an agent in the queue. Long sessions stay under Working. Repeated calls and failures have separate labels. <a href="./demo#waiting">Inspect a sample request ↗</a></p>
-            </details>
-            <details class="faq-item">
-              <summary>What can I try in the dashboard preview?</summary>
-              <p>Switch between List, Board and Canvas, rename a sample session, or pin a project. The timeline shows recorded requests. Gaps can include work between requests. A context meter appears when a session reports both input size and a context limit.</p>
-              <p>On your own machine, you can also save launch presets, resume supported Codex and Claude Code sessions, and detach a small status monitor. The public demo simulates launches with fictional data.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Does it upload my code or prompts?</summary>
-              <p>No. It reads local session files and writes a local HTML dashboard. If you publish to the leaderboard, the service receives your chosen name, aggregate usage, a device identifier and submission metadata.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Which tools are supported?</summary>
-              <p>Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How is cost calculated?</summary>
-              <p>From token counts using a dated rate snapshot. Recorded costs are used when a tool provides them. Rates can be overridden in <code>~/.config/codex-stats/config.toml</code>.</p>
-            </details>
-            <details class="faq-item">
-              <summary>What is the leaderboard?</summary>
-              <p>An optional public board for all-time totals. One row per machine. Choose Share on any row to make a card for X. <a href="./leaderboard/">View leaderboard</a>.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-left">
-        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">codex-stats</span></div>
-        <p class="muted">Local monitoring and analytics.</p>
-      </div>
-      <div class="footer-links">
-        <a href="/agents">Agent guide</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href="/openapi.json">OpenAPI</a>
-        <a href="./leaderboard/">Leaderboard</a>
-        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
-        <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>
-        <a href="/api/log">Audit log</a>
-      </div>
-      <p class="footer-meta muted">Made by <a href="https://peculiarvivek.com" rel="noopener">Vivek</a>.</p>
-    </footer>
-  </div>
-  <script src="./site.js" defer></script>
-  <script src="./home.js" defer></script>
+<body>
+<header><strong><span>›_</span> Agenting</strong><nav><a href="/desk">Desk</a><a href="/desk/leaderboard">Leaderboard</a></nav></header>
+<main>
+<h1>We build bespoke<br><em>developer tools.</em></h1>
+<article>
+<section>
+<small>01 / DESKTOP WORKSPACE</small>
+<h2>Agenting Desk</h2>
+<p>Run coding agents side by side, review their changes and see what each project costs. Your session history stays on your machine.</p>
+<a href="/desk">Explore Desk ↗</a>
+</section>
+<img src="/assets/share-home-c55ed348c6.png" width="1200" style="height:auto" alt="A skyline of token stacks in blue, purple and mint">
+</article>
+</main>
+<footer>Agenting <a href="https://peculiarvivek.com">Built by Vivek ↗</a></footer>
 </body>
 </html>

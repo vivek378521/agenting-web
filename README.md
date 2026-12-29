@@ -1,23 +1,23 @@
-# codex-stats-leaderboard
+# Agenting website
 
-The [website](https://codex-stats-leaderboard.vercel.app/) previews the local coding workspace with fictional tasks. Select a Board card to see its latest reply, or switch to Canvas and Usage. The hosted preview never starts an agent.
+The [website](https://agenting.tech/) previews the local coding workspace with fictional tasks. Select a Board card to see its latest reply, or switch to Canvas and Usage. The hosted preview never starts an agent.
 
 Install the desktop workspace with Python 3.11+ and pipx.
 
 ```sh
-pipx install codex-stats
-codex-stats
+pipx install agenting-desk
+agenting-desk
 ```
 
-Use `pipx upgrade codex-stats` for updates and `codex-stats --browser` to open a browser tab. See the [workspace guide](https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#task-workspace) for team launches and terminal reconnection.
+Use `pipx upgrade agenting-desk` for updates and `agenting-desk --browser` to open a browser tab. See the [workspace guide](https://github.com/vivek378521/agenting-desk/blob/main/docs/usage.md#task-workspace) for team launches and terminal reconnection.
 
 ## Public leaderboard
 
-This repository also serves the public board for [codex-stats](https://github.com/vivek378521/codex-stats) all-time token totals, plus the
+This repository also serves the public board for [Agenting Desk](https://github.com/vivek378521/agenting-desk) all-time token totals, plus the
 signed endpoint that accepts submissions.
 
 ```
-codex-stats (local Python)            this app                     Turso
+agenting-desk (local Python)            this app                     Turso
   reads ~/.codex, ~/.claude, ...
   computes totals in memory
   HMAC-signs with a shared key  ──▶  POST /api/submit  ──▶  upsert by device_id
@@ -28,7 +28,7 @@ codex-stats (local Python)            this app                     Turso
 
 ## Agent discovery
 
-The static guide at [/agents](https://codex-stats-leaderboard.vercel.app/agents) links the local installation instructions and public API. The GET form works without JavaScript. The board links the exact JSON request for its current results. Public reads support browser clients without credentials. Submission and local dashboard behavior are unchanged.
+The static guide at [/agents](https://agenting.tech/agents) links the local installation instructions and public API. The GET form works without JavaScript. The board links the exact JSON request for its current results. Public reads support browser clients without credentials. Submission and local dashboard behavior are unchanged.
 
 Keep `public/openapi.json`, `public/agents.html`, `public/agents.txt`, `public/llms.txt` and `public/llms-full.txt` in sync with `api/leaderboard.js` and `lib/db.js`. Run `npm test` to check static discovery and API behavior. The local preview serves the guide at `/agents`.
 
@@ -74,13 +74,13 @@ Check the six scenes and the text description in `public/tour.html` when the dem
 
 ## One-line runner
 
-The runner installs codex-stats if needed and opens the dashboard with leaderboard submission enabled.
+The runner installs agenting-desk if needed and opens the dashboard with leaderboard submission enabled.
 
 ```bash
-curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash
+curl -fsSL https://agenting.tech/desk/install.sh | bash
 ```
 
-`run.sh` runs `codex-stats` with `CODEX_STATS_ENABLE_LEADERBOARD=1`. Nothing is published
+`run.sh` runs `agenting-desk` with `CODEX_STATS_ENABLE_LEADERBOARD=1`. Nothing is published
 until you enter a name and click **Publish to leaderboard** in the local dialog. Set
 `CODEX_STATS_FORCE_INSTALL=1` to reinstall/upgrade instead of reusing a copy already on
 `PATH`. The script lives in [`public/`](public/) and is served as a plain static file.
@@ -88,7 +88,7 @@ until you enter a name and click **Publish to leaderboard** in the local dialog.
 
 ## Why it is built this way
 
-**The dashboard is never trusted with a number.** The HTML that `codex-stats` writes to a
+**The dashboard is never trusted with a number.** The HTML that `agenting-desk` writes to a
 temp file and opens over `file://` is fully readable by anyone who has it. So the page can
 only send a username. The token totals are read out of the already-computed
 `DashboardData` object inside the Python process, and the loopback endpoint that the page
@@ -122,7 +122,7 @@ invoice, but also no overage.
 | Replaying a captured request | Blocked after 5 minutes by the timestamp window. |
 | Truncating your local history to deflate a row | Blocked. All-time totals may only grow. |
 | A mismatch between the total and the per-CLI breakdown | Blocked. They must sum exactly. |
-| Someone patching their own copy of `codex-stats` | **Not blocked.** They can inflate their own row. |
+| Someone patching their own copy of `agenting-desk` | **Not blocked.** They can inflate their own row. |
 
 That last row is the honest limit. The key is a shared secret distributed to users, so it
 cannot also function as an anti-cheat device. What the design does buy you is that nobody
@@ -235,5 +235,5 @@ account:
 ```bash
 CODEX_STATS_LEADERBOARD_URL=http://127.0.0.1:8787 \
 CODEX_STATS_LEADERBOARD_KEY=mock-key \
-codex-stats
+agenting-desk
 ```

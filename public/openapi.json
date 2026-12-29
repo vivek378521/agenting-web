@@ -1,13 +1,13 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "codex-stats public leaderboard",
+    "title": "Agenting Desk public leaderboard",
     "version": "1.0.0",
     "description": "Read public aggregate usage. No access to private sessions."
   },
   "servers": [
     {
-      "url": "https://codex-stats-leaderboard.vercel.app"
+      "url": "https://agenting.tech"
     }
   ],
   "paths": {

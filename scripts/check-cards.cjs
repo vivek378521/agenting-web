@@ -12,7 +12,7 @@ async function check() {
     const base = "http://127.0.0.1:" + (process.env.PORT || 4173);
     for (const width of [1360,390,320]) {
       await page.setViewportSize({width,height:900});
-      await page.goto(base+"/leaderboard/?q=hopper");
+      await page.goto(base+"/desk/leaderboard?q=hopper");
       await page.click("[data-rank='2'] button");
       const dialog = page.locator("[data-rank-card]");
       const intent = new URL(await dialog.locator("[data-open-x]").getAttribute("href"));
@@ -21,7 +21,7 @@ async function check() {
       assert.equal(await page.evaluate(() => document.body.scrollWidth),width);
       const download = page.waitForEvent("download");
       await page.click("[data-save-card]");
-      assert.equal((await download).suggestedFilename(),"codex-stats-rank.png");
+      assert.equal((await download).suggestedFilename(),"agenting-desk-rank.png");
       await page.keyboard.press("Escape");
       await page.click("[data-reset]");
       await page.waitForSelector("[data-rank='1']");

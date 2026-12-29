@@ -4,31 +4,31 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 
 const root = new URL("../public/", import.meta.url);
-const origin = "https://codex-stats-leaderboard.vercel.app";
+const origin = "https://agenting.tech";
 export const pages = {
   home: {
-    file:"index.html", path:"/",
-    title:"All your agents. One workspace. · codex-stats",
+    file:"desk.html", path:"/desk",
+    title:"All your agents. One workspace. · Agenting Desk",
     description:"Start tasks, follow conversations and review changes in a local desktop workspace. Track agent usage and costs by project.",
     alt:"All your agents. One dashboard. A skyline of blue, purple and mint token stacks."
   },
   demo: {
     file:"demo.html", path:"/demo",
-    title:"Try the interactive dashboard · codex-stats",
+    title:"Try the interactive dashboard · Agenting Desk",
     description:"Try Board and Canvas, inspect a subagent and explore project costs and request timelines with fictional data.",
-    alt:"The codex-stats interactive demo showing a week of fictional token usage."
+    alt:"The Agenting Desk interactive demo showing a week of fictional token usage."
   },
   board: {
-    file:"leaderboard/index.html", path:"/leaderboard/",
-    title:"Coding agent leaderboard · codex-stats",
+    file:"desk/leaderboard.html", path:"/desk/leaderboard",
+    title:"Coding agent leaderboard · Agenting Desk",
     description:"Explore all-time token rankings and see how usage is split across agents. Participation is voluntary.",
-    alt:"The codex-stats community leaderboard with a three-place podium."
+    alt:"The Agenting Desk community leaderboard with a three-place podium."
   },
   tour: {
     file:"tour.html", path:"/tour",
-    title:"Watch the 24-second dashboard tour · codex-stats",
+    title:"Watch the 24-second dashboard tour · Agenting Desk",
     description:"Follow a token spike from the daily chart to the project behind it, then see how to share Token Wrapped.",
-    alt:"The codex-stats dashboard tour. A play button over an isometric skyline of token stacks."
+    alt:"The Agenting Desk dashboard tour. A play button over an isometric skyline of token stacks."
   }
 };
 
@@ -37,7 +37,7 @@ function metadata(page, image) {
   return `<!-- social -->
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="codex-stats">
+  <meta property="og:site_name" content="Agenting Desk">
   <meta property="og:title" content="${page.title}">
   <meta property="og:description" content="${page.description}">
   <meta property="og:url" content="${url}">

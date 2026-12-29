@@ -67,7 +67,7 @@
     <pre role="status"></pre>
     <button class="primary"></button>
   </section>
-  <a class="demo-home" href="./">← Back to homepage</a>
+  <a class="demo-home" href="/desk">← Back to homepage</a>
 </dialog>
 <div class="sample-strip">
   <strong>Fictional sessions</strong>
@@ -84,7 +84,7 @@
 <script>
 (() => {
   if (location.protocol === "file:") {
-    document.querySelectorAll(".demo-home").forEach(link => link.href = "./index.html");
+    document.querySelectorAll(".demo-home").forEach(link => link.href = "./desk.html");
   }
   const strip = document.querySelector(".sample-strip");
   document.querySelector(".canvas-surface").prepend(strip);

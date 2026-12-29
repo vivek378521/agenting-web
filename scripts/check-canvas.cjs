@@ -25,7 +25,7 @@ async function main() {
       page.on("pageerror", error=>errors.push(error.message));
       page.on("request",req=>{if (/^https?:/.test(req.url())) errors.push(req.url())});
       const fits = async () => assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      await page.goto(url("index.html"));
+      await page.goto(url("desk.html"));
       const wrapped = page.locator(".wrapped-preview");
       assert.equal(await wrapped.getAttribute("href"), "./demo#wrapped");
       await wrapped.scrollIntoViewIfNeeded();
@@ -191,14 +191,14 @@ async function main() {
         Object.defineProperty(navigator,"platform",{value:platform});
         Object.defineProperty(navigator,"userAgentData",{value:undefined});
       },platform);
-      await device.goto(url("index.html"));
+      await device.goto(url("desk.html"));
       assert.equal(await device.locator("[data-download-primary]").getAttribute("data-download"),expected);
       await device.close();
     }
     const probe = await browser.newPage();
     for(const width of [320,560,768,900,1060,1440]) {
       await probe.setViewportSize({width,height:900});
-      await probe.goto(url("index.html"));
+      await probe.goto(url("desk.html"));
       assert(await probe.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), "Overflow at "+width);
       const tasks = await probe.locator(".sample-tasks button").evaluateAll(cards=>cards.map(c=>c.getBoundingClientRect().toJSON()));
       assert(tasks[0].width > 0 && tasks[0].right < tasks[1].left && tasks[1].right < tasks[2].left, "Overlapping tasks at "+width);

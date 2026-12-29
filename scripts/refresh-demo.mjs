@@ -17,7 +17,7 @@ if (!html.includes('"mode":"demo"') || !html.includes("const canvasSnapshot =") 
   throw Error("Expected a fictional Canvas snapshot from scripts/build_demo.py");
 }
 const sample = ["comms-sample.html", "canvas-sample.html"].map(name => readFileSync(resolve(root, "scripts", name), "utf8")).join("\n");
-const wordmark = '<div class="wordmark"><span aria-hidden="true"></span>codex-stats</div>';
+const wordmark = '<div class="wordmark"><span aria-hidden="true"></span>Agenting Desk</div>';
 if (!html.includes(wordmark)) throw Error("Missing demo header for home link");
 // The public demo has no local terminal worker. Use the offline controller
 // and give the timeline deterministic request times from the fictional spans.
@@ -47,7 +47,7 @@ const routed = report.replace(start, `
     }
     setActiveView(agentRoute ? "canvas" : demoRoute==="workspace" ? "projects" :
       ["timeline","graphs","insights"].includes(demoRoute) ? "visual" : demoRoute==="stats" ? "stats" : "summary");`);
-const linked = routed.replace(wordmark, '<a class="wordmark demo-home" href="./" aria-label="Back to codex-stats home"><span aria-hidden="true"></span>codex-stats <small>← Home</small></a>');
+const linked = routed.replace("./index.html#install", "/desk#install").replace(wordmark, '<a class="wordmark demo-home" href="/desk" aria-label="Back to Agenting Desk home"><span aria-hidden="true"></span>Agenting Desk <small>← Home</small></a>');
 const discoverable = linked.replace("</head>", `
   <link rel="help" type="text/plain" href="/llms.txt" title="Documentation for AI agents">
   <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json">
@@ -56,5 +56,5 @@ const discoverable = linked.replace("</head>", `
 const output = discoverable.replace(/<\/body>\s*<\/html>\s*$/, end => sample + end);
 writeFileSync(file, output.replace(/[ \t]+(?=\n)/g,"").trimEnd()+"\n");
 sync("demo", image, true);
-const home = readFileSync(resolve(root,"public/index.html"),"utf8");
+const home = readFileSync(resolve(root,"public/desk.html"),"utf8");
 sync("home", home.match(/assets\/(share-home-[a-f0-9]+\.png)/)[1], true);

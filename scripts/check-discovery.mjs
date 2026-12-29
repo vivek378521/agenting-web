@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read = file => readFileSync(new URL("../public/" + file, import.meta.url), "utf8");
-const base = "https://codex-stats-leaderboard.vercel.app";
-for (const [file, path] of [["index.html","/"],["leaderboard/index.html","/leaderboard/"],["agents.html","/agents"]]) {
+const base = "https://agenting.tech";
+for (const [file, path] of [["desk.html","/desk"],["desk/leaderboard.html","/desk/leaderboard"],["agents.html","/agents"]]) {
   const html = read(file);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema.url, base+path);
