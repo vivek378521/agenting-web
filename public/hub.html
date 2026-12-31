@@ -58,7 +58,7 @@ h2{font-size:clamp(32px,3vw,50px)}
 #install a{background:none;color:#a7ffc9;padding:0;margin:0}
 pre{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px;background:#1b1f3a;border-radius:12px;white-space:pre-wrap}
 code{color:#a7ffc9;overflow-wrap:anywhere;font-size:.94em}
-button{background:#a7ffc9;color:#101225;border:0;font:600 14px system-ui;border-radius:8px;padding:10px 15px;cursor:pointer}
+summary{cursor:pointer;color:#a7ffc9}button{background:#a7ffc9;color:#101225;border:0;font:600 14px system-ui;border-radius:8px;padding:10px 15px;cursor:pointer}
 footer{flex-wrap:wrap}
 @media(max-width:760px){.hub-card,.features{grid-template-columns:1fr}.features{margin:28px 0;gap:10px}}
 </style>
@@ -89,23 +89,27 @@ footer{flex-wrap:wrap}
 <section id="install">
 <small>GET STARTED</small>
 <h2>Install Agenting Hub</h2>
-<p>Use Python 3.11 or later and <a href="https://pipx.pypa.io/stable/installation/">pipx</a>. Run these commands in Terminal to install Hub and open its desktop window.</p>
-<pre><code id="commands">pipx install agenting-hub
-agenting-hub</code><button type="button" aria-live="polite">Copy commands</button></pre>
-<p>For a Finder and Spotlight launcher, run <code>agenting-hub --install-app</code> once.</p>
+<p>With current <a href="https://brew.sh/">Homebrew</a>, run one command in Terminal. Open Agenting Hub from Applications in Finder when installation finishes.</p>
+<pre><code>brew install --cask vivek378521/tap/agenting-hub</code><button type="button" aria-live="polite">Copy command</button></pre>
+<details><summary>Install with pipx instead</summary>
+<p>Use Python 3.11 or later and <a href="https://pipx.pypa.io/stable/installation/">pipx</a>. This line installs the package and then creates a Finder launcher in your personal Applications folder.</p>
+<pre><code>pipx install agenting-hub &amp;&amp; agenting-hub --install-app</code><button type="button" aria-live="polite">Copy command</button></pre>
+<p>If you already installed via pipx, run <code>agenting-hub --install-app</code> once. Choose one installation method to avoid duplicate launchers.</p>
+</details>
 <p>No account or telemetry. Backups can contain credentials. Only test servers and install plugins you trust. Native plugin controls vary by harness, and Cursor plugin management is read-only.</p>
 </section>
 </main>
 <footer>Agenting Hub<nav><a href="https://pypi.org/project/agenting-hub/">PyPI ↗</a><a href="https://github.com/vivek378521/agenting-hub/releases/latest">Releases ↗</a></nav></footer>
 <script>
-const button = document.querySelector("button");
+for (const button of document.querySelectorAll("pre button")) {
 button.onclick = async () => {
   try {
-    await navigator.clipboard.writeText(document.querySelector("#commands").textContent);
+    await navigator.clipboard.writeText(button.previousElementSibling.textContent);
     button.textContent = "Copied";
   } catch { button.textContent = "Select and copy manually"; }
-  setTimeout(() => button.textContent = "Copy commands", 2400);
+  setTimeout(() => button.textContent = "Copy command", 2400);
 };
+}
 </script>
 </body>
 </html>
