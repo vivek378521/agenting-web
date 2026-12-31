@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://agenting.tech/hub">
 <meta property="og:description" content="Manage MCP servers, skills and plugins for Codex, Claude Code and Cursor on macOS.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Agenting Hub","url":"https://agenting.tech/hub","operatingSystem":"macOS","applicationCategory":"DeveloperApplication","downloadUrl":"https://pypi.org/project/agenting-hub/"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Agenting Hub","url":"https://agenting.tech/hub","softwareVersion":"0.4.0","operatingSystem":"macOS","applicationCategory":"DeveloperApplication","downloadUrl":"https://pypi.org/project/agenting-hub/"}
 </script>
 <style>
 *{box-sizing:border-box}
@@ -68,23 +68,23 @@ footer{flex-wrap:wrap}
 <main>
 <article class="hub-card">
 <section>
-<small>MACOS / PUBLIC ALPHA</small>
+<small>MACOS / ALPHA 0.4.0</small>
 <h1>Agenting <em>Hub</em></h1>
-<p>Manage MCP servers, skills and plugins across Codex, Claude Code and Cursor. See which tools share an extension and review changes before they reach your configuration.</p>
+<p>Manage MCP servers, skills and plugins across Codex, Claude Code and Cursor. Check your setup, switch MCP profiles and preview changes before saving.</p>
 <a href="#install">Install on macOS ↓</a>
 </section>
-<div class="preview" role="img" aria-label="Example Hub inventory showing a local MCP server, a plugin and a bundled skill">
-<div class="bar">Agenting Hub</div>
-<h3>Extensions</h3>
-<div class="item"><i>MCP</i><div><b>filesystem</b><span>Codex · Local process</span></div></div>
-<div class="item"><i>Plugin</i><div><b>Vercel</b><span>Claude Code · Enabled</span></div></div>
-<div class="item"><i>Skill</i><div><b>routing-middleware</b><span>Bundled with Vercel</span></div></div>
+<div class="preview" role="img" aria-label="Example Hub overview with three agents and one health finding">
+<div class="bar">Agenting Hub · 0.4.0</div>
+<h3>1 item to review</h3>
+<div class="item"><i>01</i><div><b>Codex</b><span>3 extensions · Missing command</span></div></div>
+<div class="item"><i>02</i><div><b>Claude Code</b><span>2 extensions · Detected</span></div></div>
+<div class="item"><i>03</i><div><b>Cursor</b><span>1 extension · Detected</span></div></div>
 </div>
 </article>
 <div class="features">
-<div><small>01 / INVENTORY</small><h3>Find the owning plugin</h3><p>Expand a Claude Code plugin to see its skills, hooks and language servers. Check what else would disappear before removing it.</p></div>
-<div><small>02 / SETUP</small><h3>Configure once</h3><p>Add an MCP server to multiple compatible tools, test its connection and inspect its available tools. Copy a local skill folder to another project.</p></div>
-<div><small>03 / RECOVERY</small><h3>Review every change</h3><p>Check affected paths before saving. Restore local configuration backups from Settings. Native plugin files may need to be reinstalled.</p></div>
+<div><small>01 / HEALTH</small><h3>Find setup issues</h3><p>Spot missing commands, duplicate skill names and differences between server settings. Press ⌘ K to search your local setup.</p></div>
+<div><small>02 / PROFILES</small><h3>Switch MCP setups</h3><p>Save server lists in macOS Keychain. Compare estimated context costs and review which servers a switch will add or remove.</p></div>
+<div><small>03 / SYNC</small><h3>Review changes together</h3><p>Copy compatible MCP settings between agents. Inspect file changes before applying them and restore local snapshots from History.</p></div>
 </div>
 <section id="install">
 <small>GET STARTED</small>
@@ -96,6 +96,7 @@ footer{flex-wrap:wrap}
 <pre><code>pipx install agenting-hub &amp;&amp; agenting-hub --install-app</code><button type="button" aria-live="polite">Copy command</button></pre>
 <p>If you already installed via pipx, run <code>agenting-hub --install-app</code> once. Choose one installation method to avoid duplicate launchers.</p>
 </details>
+<p>Already installed? Run <code>brew update &amp;&amp; brew upgrade --cask vivek378521/tap/agenting-hub</code> or <code>pipx upgrade agenting-hub</code> with your original installation method. <a href="https://github.com/vivek378521/agenting-hub/releases/tag/v0.4.0">Release notes ↗</a></p>
 <p>No account or telemetry. Backups can contain credentials. Only test servers and install plugins you trust. Native plugin controls vary by harness, and Cursor plugin management is read-only.</p>
 </section>
 </main>
