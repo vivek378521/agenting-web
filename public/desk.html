@@ -38,7 +38,7 @@
   "name": "Agenting Desk",
   "url": "https://agenting.tech/desk",
   "@type": "SoftwareApplication",
-  "softwareVersion": "1.40.0",
+  "softwareVersion": "1.44.0",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS, Windows, Linux",
   "isAccessibleForFree": true,
@@ -47,7 +47,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Local coding agent usage, token and cost analytics for Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code.",
+  "description": "Local workspace for tasks, conversation search and code review with token and cost reports for Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code.",
   "sameAs": [
     "https://github.com/vivek378521/agenting-desk",
     "https://pypi.org/project/agenting-desk/"
@@ -75,9 +75,9 @@
     <main id="main">
       <section class="hero-split" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <a class="eyebrow release-link" href="https://github.com/vivek378521/agenting-desk/releases">Formerly codex-stats · Release notes ↗</a>
+          <a class="eyebrow release-link" href="https://github.com/vivek378521/agenting-desk/releases/tag/v1.44.0">What’s new in 1.44.0 ↗</a>
           <h1 id="hero-title">All your agents.<br><em>One workspace.</em></h1>
-          <p class="lede">Start a task, answer your agents and review changes in one desktop window. Track tokens and costs by project. Free and local, with no account required.</p>
+          <p class="lede">Start tasks from Home, catch up in your inbox and review code changes in one window. Search local conversations and track costs by project. Free, with no account required.</p>
           <div class="hero-actions">
             <a class="button-primary" href="./demo#canvas">Try the demo <span aria-hidden="true">↗</span></a>
             <a class="button-ghost" href="#install">Install ↓</a>
@@ -316,7 +316,7 @@
         <div class="install-split">
           <div class="install-copy">
             <h2 id="install-title">Open the workspace</h2>
-            <p class="lede">Already using codex-stats? Keep running <code>pipx upgrade codex-stats</code>. For a fresh install, use Python 3.11+ and pipx. Run <code>agenting-desk</code> from any project to open a desktop window.</p>
+            <p class="lede">Download the desktop app or install it with Python 3.11+ and pipx. Run <code>agenting-desk</code> from any project to open a desktop window.</p>
 
             <details class="install-block" open>
               <summary>Install or upgrade with pipx</summary>
@@ -347,10 +347,10 @@ agenting-desk</code>
             <div class="download-stack">
               <a class="download-primary" data-download-primary href="https://github.com/vivek378521/agenting-desk/releases/latest">View desktop downloads</a>
               <div class="download-alts">
-                <a data-download="mac" href="https://github.com/vivek378521/agenting-desk/releases/latest/download/CodexStats-macOS-arm64.dmg">macOS Apple Silicon</a>
-                <a data-download="mac-intel" href="https://github.com/vivek378521/agenting-desk/releases/latest/download/CodexStats-macOS-x86_64.dmg">macOS Intel</a>
-                <a data-download="windows" href="https://github.com/vivek378521/agenting-desk/releases/latest/download/CodexStats-Windows-x64.zip">Windows</a>
-                <a data-download="linux" href="https://github.com/vivek378521/agenting-desk/releases/latest/download/CodexStats-Linux-x64.tar.gz">Linux</a>
+                <a data-download="mac" href="https://github.com/vivek378521/agenting-desk/releases/latest/download/AgentingDesk-macOS-arm64.dmg">macOS Apple Silicon</a>
+                <a data-download="mac-intel" href="https://github.com/vivek378521/agenting-desk/releases/latest/download/AgentingDesk-macOS-x86_64.dmg">macOS Intel</a>
+                <a data-download="windows" href="https://github.com/vivek378521/agenting-desk/releases/latest/download/AgentingDesk-Windows-x64.zip">Windows</a>
+                <a data-download="linux" href="https://github.com/vivek378521/agenting-desk/releases/latest/download/AgentingDesk-Linux-x64.tar.gz">Linux</a>
               </div>
             </div>
           </div>
@@ -365,7 +365,11 @@ agenting-desk</code>
           <div class="faq-list">
             <details class="faq-item">
               <summary>How do I start a task?</summary>
-              <p>On macOS or Linux, install and sign in to Codex, Claude Code or OpenCode. Open Agents → Board, choose a trusted project and agent, type a task and press Enter. Choose a saved team to coordinate through Comms or enable Worktree for a separate Git branch. Open a card to read the conversation alongside changes. <a href="https://github.com/vivek378521/agenting-desk/blob/main/docs/usage.md#task-workspace">Workspace guide ↗</a></p>
+              <p>On macOS or Linux, install and sign in to Codex, Claude Code or OpenCode. From Home, choose a trusted project folder and an agent. Write a task or pick a saved prompt, then press Enter. Choose a saved team to coordinate through Comms or enable Worktree for a separate Git branch. Open a card to read the conversation alongside changes. <a href="https://github.com/vivek378521/agenting-desk/blob/main/docs/usage.md#task-workspace">Workspace guide ↗</a></p>
+            </details>
+            <details>
+              <summary>How do I catch up on work?</summary>
+              <p>Open your inbox to see which agents need a reply. Search across local conversations by message, file path or tool details. The optional search index stays in memory, and you can exclude individual projects.</p>
             </details>
             <details>
               <summary>Can I close the window while an agent works?</summary>
@@ -401,7 +405,7 @@ agenting-desk</code>
             </details>
             <details class="faq-item">
               <summary>How is cost calculated?</summary>
-              <p>From token counts using a dated rate snapshot. Recorded costs are used when a tool provides them. Rates can be overridden in <code>~/.config/codex-stats/config.toml</code>.</p>
+              <p>From token counts using a dated rate snapshot. Recorded costs are used when a tool provides them. You can override rates in your local configuration file.</p>
             </details>
             <details class="faq-item">
               <summary>What is the leaderboard?</summary>
