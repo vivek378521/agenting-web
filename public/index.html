@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agenting — Bespoke developer tools</title>
-<meta name="description" content="We build bespoke developer tools. Meet Agenting Desk, a local workspace for running coding agents and reviewing their work.">
+<meta name="description" content="Run coding agents and review their work with Agenting Desk. Manage skills, plugins and MCP servers on macOS with Agenting Hub.">
 <link rel="canonical" href="https://agenting.tech/">
 <link rel="icon" href="/favicon.svg">
 <meta property="og:title" content="Agenting — Bespoke developer tools">
@@ -36,10 +36,24 @@ section a{display:inline-block;padding:12px 20px;border-radius:9px;color:#101225
 section a:hover{background:white;color:#101225}
 img{width:100%;display:block}
 @media(max-width:760px){article{grid-template-columns:1fr}nav{gap:12px}body{padding:0 4vw}header{font-size:14px}h1{margin:6vh 0}}
+
+.hub-card{margin-top:28px;background:linear-gradient(120deg,#1b1f3a 36%,#302950)}
+.preview{margin:clamp(18px,4vw,54px);background:#fafbf9;color:#20292b;border-radius:15px;box-shadow:0 22px 52px #08091d50;overflow:hidden;font-size:clamp(13px,1.25vw,17px)}
+.preview .bar{background:#e7ece8;color:#52645c;font-size:13px;text-align:center;padding:10px}
+.preview .bar:before{content:"";float:left;width:10px;height:10px;margin:5px 0 0 14px;border-radius:50%;background:#fa786e;box-shadow:16px 0 #edbf56,32px 0 #6cc593}
+.preview h3{margin:18px 6% 8px;font-size:1.28em;letter-spacing:-.04em}
+.item{margin:0 6%;border-bottom:1px solid #e3e6e3;display:flex;align-items:center;padding:14px 0;gap:12px}
+.item:last-child{border:0;padding-bottom:24px}
+.item b{display:block;overflow-wrap:anywhere}
+.item span{display:block;color:#66736d;font-size:.82em}
+.item i{font:600 .82em system-ui;width:5em;flex-shrink:0;text-align:center;padding:6px 0;border-radius:6px;background:#dceee5;color:#14553d}
+.item:nth-of-type(3) i{background:#e8f2ff;color:#245ca2}
+.item:nth-of-type(4) i{background:#f0ecfb;color:#6748a1}
+@media(max-width:490px){header{flex-wrap:wrap;gap:10px}header nav{width:100%}.hub-card section{padding-bottom:4px}}
 </style>
 </head>
 <body>
-<header><strong><span>›_</span> Agenting</strong><nav><a href="/desk">Desk</a><a href="/desk/leaderboard">Leaderboard</a></nav></header>
+<header><strong><span>›_</span> Agenting</strong><nav><a href="/desk">Desk</a><a href="/hub">Hub</a><a href="/desk/leaderboard">Leaderboard</a></nav></header>
 <main>
 <h1>We build bespoke<br><em>developer tools.</em></h1>
 <article>
@@ -50,6 +64,21 @@ img{width:100%;display:block}
 <a href="/desk">Explore Desk ↗</a>
 </section>
 <img src="/assets/share-home-c55ed348c6.png" width="1200" style="height:auto" alt="A skyline of token stacks in blue, purple and mint">
+</article>
+<article class="hub-card">
+<section>
+<small>02 / EXTENSION MANAGER</small>
+<h2>Agenting Hub</h2>
+<p>See what’s installed across Codex, Claude Code and Cursor. Manage skills, plugins and MCP servers in one local Mac app.</p>
+<a href="/hub">Explore Hub ↗</a>
+</section>
+<div class="preview" role="img" aria-label="Example Hub inventory showing a local MCP server, a plugin and a bundled skill">
+<div class="bar">Agenting Hub</div>
+<h3>Extensions</h3>
+<div class="item"><i>MCP</i><div><b>filesystem</b><span>Codex · Local process</span></div></div>
+<div class="item"><i>Plugin</i><div><b>Vercel</b><span>Claude Code · Enabled</span></div></div>
+<div class="item"><i>Skill</i><div><b>routing-middleware</b><span>Bundled with Vercel</span></div></div>
+</div>
 </article>
 </main>
 <footer>Agenting <a href="https://peculiarvivek.com">Built by Vivek ↗</a></footer>

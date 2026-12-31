@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenting Hub | Manage MCP servers, skills and plugins on macOS</title>
+<meta name="description" content="See your extensions across Codex, Claude Code and Cursor. Install skills, configure MCP servers and review changes locally on your Mac.">
+<link rel="canonical" href="https://agenting.tech/hub">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="Agenting Hub · One place for your agent extensions">
+<meta property="og:url" content="https://agenting.tech/hub">
+<meta property="og:description" content="Manage MCP servers, skills and plugins for Codex, Claude Code and Cursor on macOS.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Agenting Hub","url":"https://agenting.tech/hub","operatingSystem":"macOS","applicationCategory":"DeveloperApplication","downloadUrl":"https://pypi.org/project/agenting-hub/"}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 6vw;max-width:1380px;background:#101225;color:#fafaff;font:17px/1.55 system-ui,sans-serif}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+header,footer{padding:24px 0;font-size:15px}
+header strong{font-size:23px;letter-spacing:-1px}
+strong span,em{color:#a7ffc9;font-style:normal}
+a{color:inherit;text-underline-offset:5px}
+nav a{text-decoration:none}
+a:hover{color:#a7ffc9}
+h1{font-size:clamp(42px,7.6vw,108px);line-height:1.01;letter-spacing:-.07em;margin:8vh 0}
+article{display:grid;grid-template-columns:45% 55%;border:1px solid #464c78;border-radius:24px;background:#1b1f3a;overflow:hidden;align-items:center}
+section{padding:clamp(25px,4vw,60px)}
+small{color:#b5bbfc;font:13px monospace;letter-spacing:.12em}
+h2{font-size:clamp(32px,3.7vw,58px);letter-spacing:-.055em;margin:12px 0 0}
+p,footer{color:#c4c9df}
+section a{display:inline-block;padding:12px 20px;border-radius:9px;color:#101225;background:#a7ffc9;text-decoration:none;font-weight:650;margin:10px 0}
+section a:hover{background:white;color:#101225}
+img{width:100%;display:block}
+@media(max-width:760px){article{grid-template-columns:1fr}nav{gap:12px}body{padding:0 4vw}header{font-size:14px}h1{margin:6vh 0}}
+
+.hub-card{margin-top:28px;background:linear-gradient(120deg,#1b1f3a 36%,#302950)}
+.preview{margin:clamp(18px,4vw,54px);background:#fafbf9;color:#20292b;border-radius:15px;box-shadow:0 22px 52px #08091d50;overflow:hidden;font-size:clamp(13px,1.25vw,17px)}
+.preview .bar{background:#e7ece8;color:#52645c;font-size:13px;text-align:center;padding:10px}
+.preview .bar:before{content:"";float:left;width:10px;height:10px;margin:5px 0 0 14px;border-radius:50%;background:#fa786e;box-shadow:16px 0 #edbf56,32px 0 #6cc593}
+.preview h3{margin:18px 6% 8px;font-size:1.28em;letter-spacing:-.04em}
+.item{margin:0 6%;border-bottom:1px solid #e3e6e3;display:flex;align-items:center;padding:14px 0;gap:12px}
+.item:last-child{border:0;padding-bottom:24px}
+.item b{display:block;overflow-wrap:anywhere}
+.item span{display:block;color:#66736d;font-size:.82em}
+.item i{font:600 .82em system-ui;width:5em;flex-shrink:0;text-align:center;padding:6px 0;border-radius:6px;background:#dceee5;color:#14553d}
+.item:nth-of-type(3) i{background:#e8f2ff;color:#245ca2}
+.item:nth-of-type(4) i{background:#f0ecfb;color:#6748a1}
+@media(max-width:490px){header{flex-wrap:wrap;gap:10px}header nav{width:100%}.hub-card section{padding-bottom:4px}}
+
+header strong a{text-decoration:none}
+h1{font-size:clamp(44px,5.6vw,86px);margin:16px 0}
+h2{font-size:clamp(32px,3vw,50px)}
+.hub-card{grid-template-columns:1fr 1fr}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin:50px 0}
+.features h3{font-size:22px;letter-spacing:-.04em;margin:12px 0}
+#install{border-block:1px solid #464c78;padding:38px 0}
+#install a{background:none;color:#a7ffc9;padding:0;margin:0}
+pre{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px;background:#1b1f3a;border-radius:12px;white-space:pre-wrap}
+code{color:#a7ffc9;overflow-wrap:anywhere;font-size:.94em}
+button{background:#a7ffc9;color:#101225;border:0;font:600 14px system-ui;border-radius:8px;padding:10px 15px;cursor:pointer}
+footer{flex-wrap:wrap}
+@media(max-width:760px){.hub-card,.features{grid-template-columns:1fr}.features{margin:28px 0;gap:10px}}
+</style>
+</head>
+<body>
+<header><strong><a href="/"><span>›_</span> Agenting</a></strong><nav><a href="/desk">Desk</a><a href="https://github.com/vivek378521/agenting-hub">GitHub ↗</a></nav></header>
+<main>
+<article class="hub-card">
+<section>
+<small>MACOS / PUBLIC ALPHA</small>
+<h1>Agenting <em>Hub</em></h1>
+<p>Manage MCP servers, skills and plugins across Codex, Claude Code and Cursor. See which tools share an extension and review changes before they reach your configuration.</p>
+<a href="#install">Install on macOS ↓</a>
+</section>
+<div class="preview" role="img" aria-label="Example Hub inventory showing a local MCP server, a plugin and a bundled skill">
+<div class="bar">Agenting Hub</div>
+<h3>Extensions</h3>
+<div class="item"><i>MCP</i><div><b>filesystem</b><span>Codex · Local process</span></div></div>
+<div class="item"><i>Plugin</i><div><b>Vercel</b><span>Claude Code · Enabled</span></div></div>
+<div class="item"><i>Skill</i><div><b>routing-middleware</b><span>Bundled with Vercel</span></div></div>
+</div>
+</article>
+<div class="features">
+<div><small>01 / INVENTORY</small><h3>Find the owning plugin</h3><p>Expand a Claude Code plugin to see its skills, hooks and language servers. Check what else would disappear before removing it.</p></div>
+<div><small>02 / SETUP</small><h3>Configure once</h3><p>Add an MCP server to multiple compatible tools, test its connection and inspect its available tools. Copy a local skill folder to another project.</p></div>
+<div><small>03 / RECOVERY</small><h3>Review every change</h3><p>Check affected paths before saving. Restore local configuration backups from Settings. Native plugin files may need to be reinstalled.</p></div>
+</div>
+<section id="install">
+<small>GET STARTED</small>
+<h2>Install Agenting Hub</h2>
+<p>Use Python 3.11 or later and <a href="https://pipx.pypa.io/stable/installation/">pipx</a>. Run these commands in Terminal to install Hub and open its desktop window.</p>
+<pre><code id="commands">pipx install agenting-hub
+agenting-hub</code><button type="button" aria-live="polite">Copy commands</button></pre>
+<p>For a Finder and Spotlight launcher, run <code>agenting-hub --install-app</code> once.</p>
+<p>No account or telemetry. Backups can contain credentials. Only test servers and install plugins you trust. Native plugin controls vary by harness, and Cursor plugin management is read-only.</p>
+</section>
+</main>
+<footer>Agenting Hub<nav><a href="https://pypi.org/project/agenting-hub/">PyPI ↗</a><a href="https://github.com/vivek378521/agenting-hub/releases/latest">Releases ↗</a></nav></footer>
+<script>
+const button = document.querySelector("button");
+button.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(document.querySelector("#commands").textContent);
+    button.textContent = "Copied";
+  } catch { button.textContent = "Select and copy manually"; }
+  setTimeout(() => button.textContent = "Copy commands", 2400);
+};
+</script>
+</body>
+</html>
