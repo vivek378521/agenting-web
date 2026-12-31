@@ -129,7 +129,12 @@ draw("tokens");
 // Keep the selected view link usable without loading a multi-megabyte report.
 const quickToggle = document.querySelector(".quick-toggle");
 const quickPanel = document.querySelector("#quick-install");
-document.querySelector("#quick-command").textContent = document.querySelector("#cmd-pipx").textContent;
+const deskPlatform = navigator.userAgentData?.platform || navigator.platform || "";
+const macDesktop = /^mac/i.test(deskPlatform) && !(navigator.maxTouchPoints > 1);
+document.querySelector("#install-brew").open = macDesktop;
+document.querySelector("#install-pipx").open = !macDesktop;
+if (macDesktop) document.querySelector("#quick-method").textContent = "Homebrew · Open Desk from Applications";
+document.querySelector("#quick-command").textContent = document.querySelector(macDesktop ? "#cmd-brew" : "#cmd-pipx").textContent;
 quickToggle.hidden = false;
 quickToggle.addEventListener("click", () => {
   quickPanel.hidden = !quickPanel.hidden;

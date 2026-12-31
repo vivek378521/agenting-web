@@ -8,7 +8,15 @@ API contract: https://agenting.tech/openapi.json
 
 ## Personal usage and cost
 
-Agenting Desk reads local session history from Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code. It is free and open source. No account is required. Use Python 3.11+ and pipx for the CLI. If installation is authorized, install with:
+Agenting Desk reads local session history from Codex, Claude Code, OpenCode, Hermes, DeepSeek Harness and T3 Code. It is free and open source. No account is required.
+
+On macOS with Homebrew, if installation is authorized, install the standalone app for Apple Silicon or Intel with:
+
+    brew install --cask vivek378521/tap/agenting-desk
+
+Open Agenting Desk from Applications. macOS may request approval on first launch. The cask does not provide the agenting-desk CLI. For an existing Homebrew installation, use brew update && brew upgrade --cask vivek378521/tap/agenting-desk.
+
+Use Python 3.11+ and pipx for the CLI. If installation is authorized, install with:
 
     pipx install agenting-desk
 

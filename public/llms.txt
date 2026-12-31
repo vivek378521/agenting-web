@@ -10,6 +10,7 @@
 - [Fictional demo](https://agenting.tech/demo#canvas): Sample sessions only.
 - [Source](https://github.com/vivek378521/agenting-desk): CLI source and usage documentation.
 - [Python package](https://pypi.org/project/agenting-desk/): Python 3.11 or later.
+- [Homebrew for macOS](https://agenting.tech/desk#install): Install Agenting Desk on Apple Silicon or Intel Macs.
 - [Desktop releases](https://github.com/vivek378521/agenting-desk/releases/latest): macOS, Linux and Windows.
 
 ## Public leaderboard
