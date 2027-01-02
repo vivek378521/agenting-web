@@ -77,7 +77,7 @@
         <div class="hero-copy">
           <a class="eyebrow release-link" href="https://github.com/vivek378521/agenting-desk/releases/tag/v1.44.0">What’s new in 1.44.0 ↗</a>
           <h1 id="hero-title">All your agents.<br><em>One workspace.</em></h1>
-          <p class="lede">Start tasks from Home, catch up in your inbox and review code changes in one window. Search local conversations and track costs by project. Free, with no account required.</p>
+          <p class="lede">Start a task, read the reply and compare code changes beside the conversation. Free, with no account required.</p>
           <div class="hero-actions">
             <a class="button-primary" href="./demo#canvas">Try the demo <span aria-hidden="true">↗</span></a>
             <a class="button-ghost" href="#install">Install ↓</a>
@@ -187,11 +187,17 @@
       </dialog>
 
       <section class="product-preview" id="features" aria-labelledby="product-heading">
-        <p class="eyebrow">Interactive demo</p>
-        <h2 id="product-heading">Explore the dashboard</h2>
+        <p class="eyebrow">Sample workspace</p>
+        <h2 id="product-heading">Explore Agenting Desk</h2>
         <div class="preview-layout">
           <div class="view-picker" role="group" aria-label="Dashboard preview">
-            <button type="button" data-screen="canvas" aria-pressed="true">
+            <button type="button" data-screen="start" aria-pressed="true">
+              <strong>Home</strong><span>Start a task or pick up where you left off.</span>
+            </button>
+            <button type="button" data-screen="review" aria-pressed="false">
+              <strong>Code review</strong><span>Compare the reply with the diff.</span>
+            </button>
+            <button type="button" data-screen="canvas" aria-pressed="false">
               <strong>Agent Canvas</strong><span>Trace tasks across subagents.</span>
             </button>
             <button type="button" data-screen="timeline" aria-pressed="false">
@@ -211,9 +217,9 @@
             </button>
           </div>
           <div class="product-screen">
-            <a href="./demo#canvas" id="screen-link">
-              <img width="1280" height="800" src="./assets/preview-canvas.jpg" alt="Agent Canvas showing connected sessions in a sample project" loading="lazy">
-              <div class="screen-caption"><span>Fictional sessions</span><strong aria-live="polite">Open Agent Canvas ↗</strong></div>
+            <a href="./assets/preview-start.jpg" id="screen-link">
+              <img width="1280" height="800" src="./assets/preview-start.jpg" alt="Home with a task box and conversations grouped by status" loading="lazy">
+              <div class="screen-caption"><span>Fictional sessions</span><strong aria-live="polite">Enlarge Home ↗</strong></div>
             </a>
           </div>
         </div>
@@ -380,7 +386,12 @@ agenting-desk</code>
           <div class="faq-list">
             <details class="faq-item">
               <summary>How do I start a task?</summary>
-              <p>On macOS or Linux, install and sign in to Codex, Claude Code or OpenCode. From Home, choose a trusted project folder and an agent. Write a task or pick a saved prompt, then press Enter. Choose a saved team to coordinate through Comms or enable Worktree for a separate Git branch. Open a card to read the conversation alongside changes. <a href="https://github.com/vivek378521/agenting-desk/blob/main/docs/usage.md#task-workspace">Workspace guide ↗</a></p>
+              <p>On macOS or Linux, install and sign in to Codex, Claude Code or OpenCode. On Home, choose a project you trust and an agent. Describe the task and press Enter. <a href="https://github.com/vivek378521/agenting-desk/blob/main/docs/usage.md#task-workspace">Workspace guide ↗</a></p>
+            </details>
+            <details>
+              <summary>How do I review code beside a conversation?</summary>
+              <p>Open a conversation and choose <strong>Changes</strong>. Your messages appear on the right and formatted agent replies on the left. The Git diff shows additions in green and deletions in red.</p>
+              <p>For standalone sessions, the diff includes all uncommitted edits in the checkout, even those made by other agents. Choose <strong>Refresh diff</strong> to see the latest edits.</p>
             </details>
             <details>
               <summary>How do I catch up on work?</summary>

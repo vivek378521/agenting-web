@@ -36,10 +36,13 @@ async function main() {
       assert.equal(await page.locator(".hero-actions a").first().getAttribute("href"), "./demo#canvas");
       await page.locator(".quick-toggle").click();
       assert(await page.locator("#quick-install").isVisible());
-      assert.equal(await page.locator("#quick-command").textContent(),await page.locator("#cmd-pipx").textContent());
+      const mac = await page.evaluate(() =>
+        /^mac/i.test(navigator.userAgentData?.platform || navigator.platform) && navigator.maxTouchPoints <= 1);
+      const installCommand = page.locator(mac ? "#cmd-brew" : "#cmd-pipx");
+      assert.equal(await page.locator("#quick-command").textContent(), await installCommand.textContent());
       await fits();
       await page.locator(".quick-toggle").click();
-      assert.equal(await page.locator("#screen-link strong").innerText(),"Open Agent Canvas ↗");
+      assert.equal(await page.locator("#screen-link strong").innerText(),"Enlarge Home ↗");
       assert(await page.locator("#sample-board").isVisible());
       await page.locator(".sample-tasks button").last().click();
       assert.match(await page.locator(".sample-reply").innerText(), /12 tests passed/);
@@ -74,6 +77,14 @@ async function main() {
       await page.waitForFunction(()=>document.querySelector("video").currentTime>=25);
       await page.keyboard.press("Escape");
       await page.waitForFunction(()=>document.querySelector("video").paused);
+      for (const key of ["review","start"]) {
+        await page.locator('[data-screen="'+key+'"]').click();
+        const link = page.locator("#screen-link");
+        await link.locator("img").evaluate(img=>img.decode());
+        assert.equal(await link.getAttribute("href"), "./assets/preview-"+key+".jpg");
+        assert.equal(await link.locator("img").getAttribute("src"), await link.getAttribute("href"));
+        await fits();
+      }
       for (const key of ["workspace","timeline","home","board","comms","canvas"]) {
         await page.locator('[data-screen="'+key+'"]').click();
         await page.locator("#screen-link img").evaluate(img=>img.decode());

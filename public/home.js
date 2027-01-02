@@ -148,6 +148,8 @@ quickPanel.addEventListener("keydown", event => {
 });
 
 const screens = {
+  start: ["Enlarge Home", "Home with a task box and conversations grouped by status"],
+  review: ["Enlarge code review", "User and Codex messages beside a Git diff that prevents duplicate saves"],
   canvas: ["Open Agent Canvas", "Agent Canvas showing connected sessions in a sample project"],
   comms: ["Try Comms", "Codex and OpenCode sharing a task in a fictional Comms room"],
   board: ["Try the Board", "Board grouping fictional agents by status, including one waiting for input"],
@@ -165,8 +167,9 @@ picker.addEventListener("click", event => {
   for (const item of picker.querySelectorAll("button")) {
     item.setAttribute("aria-pressed",String(item === button));
   }
-  screenLink.href = "./demo#" + key;
-  screenImage.src = "./assets/preview-" + key + ".jpg";
+  const image = "./assets/preview-" + key + ".jpg";
+  screenLink.href = key === "start" || key === "review" ? image : "./demo#" + key;
+  screenImage.src = image;
   screenImage.alt = screens[key][1];
   screenLink.querySelector("strong").textContent = screens[key][0] + " ↗";
 });
